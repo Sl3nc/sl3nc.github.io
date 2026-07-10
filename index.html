@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pedro Henrique Resende Menezes — Desenvolvedor Full Stack</title>
+  <meta name="description"
+    content="Desenvolvedor full stack em Belo Horizonte. React, Python e C#, com foco em testes, arquitetura e código que dura.">
+  <meta name="author" content="Pedro Henrique Resende Menezes">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1F3BFF">
+  <link rel="canonical" href="https://sl3nc.github.io/">
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231F3BFF'/%3E%3Ctext x='16' y='23' font-family='Arial,Helvetica,sans-serif' font-size='20' font-weight='700' fill='%23fff' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
+
+  <!-- Open Graph / redes sociais -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Pedro Resende — Dev">
+  <meta property="og:title" content="Pedro Henrique Resende Menezes — Desenvolvedor Full Stack">
+  <meta property="og:description"
+    content="Desenvolvedor full stack em Belo Horizonte. React, Python e C#, com foco em testes, arquitetura e código que dura.">
+  <meta property="og:url" content="https://sl3nc.github.io/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Pedro Henrique Resende Menezes — Desenvolvedor Full Stack">
+  <meta name="twitter:description"
+    content="Desenvolvedor full stack em Belo Horizonte. React, Python e C#, com foco em testes, arquitetura e código que dura.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Pedro Henrique Resende Menezes",
+    "jobTitle": "Desenvolvedor Full Stack",
+    "url": "https://sl3nc.github.io/",
+    "email": "mailto:pedrohrm050315@hotmail.com",
+    "sameAs": [
+      "https://www.linkedin.com/in/pedro-resende-dev",
+      "https://github.com/sl3nc"
+    ],
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Belo Horizonte",
+      "addressRegion": "MG",
+      "addressCountry": "BR"
+    },
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "PUC Minas"
+    },
+    "knowsAbout": ["React", "Python", "C#", "JavaScript", "TypeScript", "TDD", "SQL"]
+  }
+  </script>
+  <style>
+    :root {
+      --paper: #EDECE7;
+      --paper-hi: #FBFAF7;
+      --ink: #17181A;
+      --azul: #1F3BFF;
+      --aco: #9B9E98;
+      --aco-texto: #63665F;
+      --linha: 2px solid var(--ink);
+      --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+      --body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+      --gutter: clamp(20px, 4vw, 64px);
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      html {
+        scroll-behavior: auto
+      }
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--body);
+      font-size: 17px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit
+    }
+
+    ::selection {
+      background: var(--azul);
+      color: #fff
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--azul);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 12px;
+      top: -60px;
+      z-index: 100;
+      background: var(--ink);
+      color: #fff;
+      font-family: var(--mono);
+      font-size: 13px;
+      padding: 10px 16px;
+      text-decoration: none;
+      transition: top .15s ease;
+    }
+
+    .skip-link:focus {
+      top: 12px;
+    }
+
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 var(--gutter)
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .eyebrow span {
+      color: var(--aco-texto)
+    }
+
+    /* ---------- barra ---------- */
+    .topo {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--paper);
+      border-bottom: var(--linha);
+    }
+
+    .topo .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 60px;
+    }
+
+    .marca {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: .06em;
+      text-decoration: none;
+    }
+
+    .marca b {
+      background: var(--azul);
+      color: #fff;
+      padding: 2px 6px;
+      font-weight: 500
+    }
+
+    .menu {
+      display: flex;
+      gap: 22px
+    }
+
+    .menu a {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 4px 0;
+      border-bottom: 2px solid transparent;
+    }
+
+    .menu a:hover {
+      border-bottom-color: var(--azul)
+    }
+
+    .menu-btn {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      background: var(--paper-hi);
+      border: var(--linha);
+      cursor: pointer;
+      flex: none;
+    }
+
+    .menu-btn-barra {
+      display: block;
+      width: 18px;
+      height: 2px;
+      background: var(--ink);
+      transition: transform .2s ease, opacity .2s ease;
+    }
+
+    .menu-btn[aria-expanded="true"] .menu-btn-barra:nth-child(1) {
+      transform: translateY(7px) rotate(45deg)
+    }
+
+    .menu-btn[aria-expanded="true"] .menu-btn-barra:nth-child(2) {
+      opacity: 0
+    }
+
+    .menu-btn[aria-expanded="true"] .menu-btn-barra:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg)
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      .menu-btn-barra {
+        transition: none
+      }
+    }
+
+    @media(max-width:720px) {
+      .menu-btn {
+        display: flex
+      }
+
+      .menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        gap: 0;
+        background: var(--paper);
+        border-bottom: var(--linha);
+      }
+
+      .menu.aberto {
+        display: flex
+      }
+
+      .menu a {
+        padding: 16px var(--gutter);
+        border-bottom: 1px solid var(--aco)
+      }
+
+      .menu a:last-child {
+        border-bottom: 0
+      }
+
+      .menu a:hover {
+        background: var(--paper-hi)
+      }
+    }
+
+    /* ---------- hero ---------- */
+    .hero {
+      border-bottom: var(--linha);
+      padding: clamp(40px, 7vw, 90px) 0 0;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: clamp(24px, 5vw, 60px);
+      align-items: end;
+    }
+
+    @media(max-width:900px) {
+      .hero-grid {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .nome {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: clamp(52px, 11.5vw, 150px);
+      line-height: .86;
+      letter-spacing: -.035em;
+      margin: 18px 0 0;
+      text-transform: uppercase;
+    }
+
+    .nome .l2 {
+      display: block;
+      padding-left: .06em
+    }
+
+    .nome .l3 {
+      display: block;
+      color: var(--azul)
+    }
+
+    .papel {
+      margin: 26px 0 0;
+      max-width: 44ch;
+      font-size: clamp(17px, 1.5vw, 20px);
+    }
+
+    .hero-rodape {
+      margin-top: clamp(30px, 5vw, 56px);
+      border-top: var(--linha);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: .06em;
+    }
+
+    .hero-rodape div {
+      padding: 14px 0 16px;
+      border-right: 1px solid var(--aco);
+    }
+
+    .hero-rodape div:last-child {
+      border-right: 0
+    }
+
+    .hero-rodape strong {
+      display: block;
+      font-weight: 500;
+      color: var(--aco-texto);
+      text-transform: uppercase;
+      font-size: 10.5px;
+      letter-spacing: .14em;
+      margin-bottom: 4px
+    }
+
+    @media(max-width:720px) {
+      .hero-rodape {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .hero-rodape div {
+        border-right: 0;
+        border-bottom: 1px solid var(--aco);
+        padding-right: 12px
+      }
+    }
+
+    /* corte — elemento assinatura */
+    .corte {
+      width: clamp(180px, 26vw, 320px);
+      aspect-ratio: 1;
+      align-self: end;
+      margin-bottom: 6px;
+    }
+
+    @media(max-width:900px) {
+      .corte {
+        display: none
+      }
+    }
+
+    .corte svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible
+    }
+
+    .corte .placa {
+      fill: var(--azul)
+    }
+
+    .corte .dobra {
+      fill: var(--ink)
+    }
+
+    .corte .fio {
+      stroke: var(--ink);
+      stroke-width: 2;
+      fill: none
+    }
+
+    /* ---------- seções ---------- */
+    section {
+      border-bottom: var(--linha)
+    }
+
+    .cabeca {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      padding: clamp(40px, 6vw, 70px) 0 clamp(20px, 3vw, 34px);
+    }
+
+    .cabeca h2 {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: clamp(30px, 4.6vw, 56px);
+      letter-spacing: -.03em;
+      line-height: 1;
+      margin: 0;
+    }
+
+    .cabeca .marcador {
+      width: 16px;
+      height: 16px;
+      background: var(--azul);
+      flex: none;
+      transform: translateY(-2px);
+    }
+
+    .conteudo {
+      padding-bottom: clamp(46px, 7vw, 90px)
+    }
+
+    /* sobre */
+    .sobre {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: clamp(28px, 5vw, 72px)
+    }
+
+    @media(max-width:860px) {
+      .sobre {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .sobre p {
+      margin: 0 0 18px;
+      max-width: 60ch
+    }
+
+    .sobre p:last-child {
+      margin-bottom: 0
+    }
+
+    .destaque {
+      border: var(--linha);
+      background: var(--paper-hi);
+      padding: 22px 24px;
+      box-shadow: 8px 8px 0 var(--ink);
+      align-self: start;
+    }
+
+    .destaque h3 {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      margin: 0 0 14px;
+      color: var(--aco-texto);
+      font-weight: 500;
+    }
+
+    .destaque dl {
+      margin: 0;
+      font-family: var(--mono);
+      font-size: 13.5px
+    }
+
+    .destaque div {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 8px 0;
+      border-top: 1px solid #DEDDD7
+    }
+
+    .destaque div:first-child {
+      border-top: 0;
+      padding-top: 0
+    }
+
+    .destaque dt {
+      color: var(--aco-texto)
+    }
+
+    .destaque dd {
+      margin: 0;
+      text-align: right
+    }
+
+    /* experiência */
+    .exp {
+      border-top: 1px solid var(--aco);
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: clamp(16px, 4vw, 48px);
+      padding: 28px 0
+    }
+
+    .exp:first-of-type {
+      border-top: 0;
+      padding-top: 0
+    }
+
+    @media(max-width:760px) {
+      .exp {
+        grid-template-columns: 1fr;
+        gap: 10px
+      }
+    }
+
+    .exp .quando {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      letter-spacing: .05em;
+      color: var(--aco-texto);
+      padding-top: 6px
+    }
+
+    .exp h3 {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: clamp(22px, 2.6vw, 30px);
+      letter-spacing: -.02em;
+      margin: 0 0 2px;
+      line-height: 1.1
+    }
+
+    .exp .onde {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      letter-spacing: .05em;
+      margin: 0 0 14px
+    }
+
+    .exp .onde em {
+      font-style: normal;
+      color: var(--azul)
+    }
+
+    .exp ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      max-width: 64ch
+    }
+
+    .exp li {
+      position: relative;
+      padding-left: 20px;
+      margin-bottom: 7px
+    }
+
+    .exp li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .62em;
+      width: 7px;
+      height: 7px;
+      background: var(--ink)
+    }
+
+    .exp li:last-child {
+      margin-bottom: 0
+    }
+
+    /* projetos */
+    .projetos {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      border-left: var(--linha)
+    }
+
+    @media(max-width:900px) {
+      .projetos {
+        grid-template-columns: 1fr;
+        border-left: 0
+      }
+    }
+
+    .proj {
+      border: var(--linha);
+      border-left: 0;
+      padding: 26px 24px 24px;
+      background: var(--paper-hi);
+      display: flex;
+      flex-direction: column;
+      transition: background .18s ease, color .18s ease;
+    }
+
+    @media(max-width:900px) {
+      .proj {
+        border-left: var(--linha);
+        border-top: 0
+      }
+
+      .proj:first-child {
+        border-top: var(--linha)
+      }
+    }
+
+    .proj:hover {
+      background: var(--azul);
+      color: #fff
+    }
+
+    .proj:hover .tag {
+      border-color: rgba(255, 255, 255, .55);
+      color: #fff
+    }
+
+    .proj:hover .estado {
+      color: rgba(255, 255, 255, .7)
+    }
+
+    .proj .estado {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--aco-texto)
+    }
+
+    .proj h3 {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 26px;
+      letter-spacing: -.02em;
+      margin: 10px 0 10px;
+      line-height: 1.05
+    }
+
+    .proj p {
+      margin: 0 0 18px;
+      font-size: 15.5px;
+      line-height: 1.55
+    }
+
+    .proj ul {
+      margin: 0 0 22px;
+      padding: 0;
+      list-style: none;
+      font-size: 14.5px
+    }
+
+    .proj ul li {
+      padding: 5px 0;
+      border-top: 1px solid rgba(23, 24, 26, .14)
+    }
+
+    .proj:hover ul li {
+      border-top-color: rgba(255, 255, 255, .28)
+    }
+
+    .tags {
+      margin-top: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px
+    }
+
+    .tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .06em;
+      border: 1px solid var(--ink);
+      padding: 3px 8px;
+    }
+
+    /* habilidades */
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--aco);
+      border: var(--linha)
+    }
+
+    @media(max-width:900px) {
+      .skills {
+        grid-template-columns: repeat(2, 1fr)
+      }
+    }
+
+    @media(max-width:520px) {
+      .skills {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .skill {
+      background: var(--paper);
+      padding: 20px 22px 24px
+    }
+
+    .skill h3 {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--azul);
+      margin: 0 0 12px;
+      font-weight: 500
+    }
+
+    .skill ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-size: 15.5px
+    }
+
+    .skill li {
+      padding: 3px 0
+    }
+
+    /* reconhecimentos */
+    .premios {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(24px, 4vw, 60px)
+    }
+
+    @media(max-width:860px) {
+      .premios {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .premio {
+      border-top: 1px solid var(--aco);
+      padding: 20px 0
+    }
+
+    .premio:first-child {
+      border-top: 0;
+      padding-top: 0
+    }
+
+    .premio .pos {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: clamp(34px, 4.5vw, 52px);
+      line-height: 1;
+      letter-spacing: -.03em;
+      color: var(--azul)
+    }
+
+    .premio h3 {
+      font-size: 17px;
+      font-weight: 600;
+      margin: 8px 0 4px
+    }
+
+    .premio p {
+      margin: 0;
+      font-size: 15px;
+      color: #4A4C50;
+      max-width: 46ch
+    }
+
+    .certs {
+      font-family: var(--mono);
+      font-size: 13px;
+      line-height: 2
+    }
+
+    .certs h3 {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--aco-texto);
+      margin: 0 0 10px;
+      font-weight: 500
+    }
+
+    .certs li {
+      list-style: none;
+      border-bottom: 1px solid #DEDDD7;
+      padding: 6px 0
+    }
+
+    .certs ul {
+      margin: 0;
+      padding: 0
+    }
+
+    .certs em {
+      font-style: normal;
+      color: var(--aco-texto);
+      float: right
+    }
+
+    /* contato */
+    .contato {
+      background: var(--azul);
+      color: #fff;
+      border-bottom: 0
+    }
+
+    .contato .cabeca .marcador {
+      background: #fff
+    }
+
+    .contato h2 {
+      color: #fff
+    }
+
+    .contato .conteudo {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 40px;
+      align-items: end
+    }
+
+    @media(max-width:860px) {
+      .contato .conteudo {
+        grid-template-columns: 1fr;
+        align-items: start
+      }
+    }
+
+    .contato p {
+      margin: 0;
+      max-width: 40ch;
+      font-size: 18px;
+      color: rgba(255, 255, 255, .86)
+    }
+
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 15px
+    }
+
+    .links a {
+      text-decoration: none;
+      border-bottom: 2px solid rgba(255, 255, 255, .35);
+      padding-bottom: 3px;
+      display: inline-flex;
+      justify-content: space-between;
+      gap: 30px;
+      transition: border-color .15s ease;
+    }
+
+    .links a:hover {
+      border-bottom-color: #fff
+    }
+
+    .links a span {
+      color: rgba(255, 255, 255, .6)
+    }
+
+    footer {
+      background: var(--ink);
+      color: var(--aco);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    footer .wrap {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 22px;
+      padding-bottom: 22px;
+      flex-wrap: wrap
+    }
+
+    /* revelação */
+    .rev {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .6s ease, transform .6s ease
+    }
+
+    .rev.dentro {
+      opacity: 1;
+      transform: none
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      .rev {
+        opacity: 1;
+        transform: none;
+        transition: none
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <a class="skip-link" href="#topo">Pular para o conteúdo principal</a>
+
+  <header class="topo">
+    <div class="wrap">
+      <a class="marca" href="#topo">PEDRO RESENDE <b>DEV</b></a>
+      <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu"
+        aria-label="Abrir menu">
+        <span class="menu-btn-barra"></span>
+        <span class="menu-btn-barra"></span>
+        <span class="menu-btn-barra"></span>
+      </button>
+      <nav class="menu" id="menu" aria-label="Seções">
+        <a href="#sobre">Sobre</a>
+        <a href="#experiencia">Experiência</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#habilidades">Habilidades</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="topo">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div>
+            <p class="eyebrow">Belo Horizonte, MG <span>—</span> Full Stack <span>—</span> React · Python · C#</p>
+            <h1 class="nome">
+              Pedro
+              <span class="l2">Resende</span>
+              <span class="l3">Menezes</span>
+            </h1>
+            <p class="papel">
+              Escrevo aplicações web que outras pessoas conseguem manter depois de mim.
+              Testes, arquitetura e código legível são a parte do trabalho que eu levo mais a sério.
+            </p>
+          </div>
+
+          <!-- assinatura: a placa cortada -->
+          <div class="corte" id="corte" aria-hidden="true">
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+              <g id="placa-g">
+                <path class="placa" d="M10 10 H190 V190 H10 Z" />
+                <path class="dobra" id="dobra" d="M190 10 L190 190 L60 190 Z" />
+                <path class="fio" d="M10 10 H190 V190 H10 Z" />
+                <path class="fio" id="fio-corte" d="M190 10 L60 190" />
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <div class="hero-rodape">
+          <div><strong>Atual</strong>dti digital</div>
+          <div><strong>Formação</strong>PUC Minas · SI</div>
+          <div><strong>Também</strong>Professor · Beira Linha</div>
+          <div><strong>Idiomas</strong>PT nativo · EN avançado</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section id="sobre" aria-labelledby="sobre-titulo">
+      <div class="wrap">
+        <div class="cabeca rev"><span class="marcador" aria-hidden="true"></span>
+          <h2 id="sobre-titulo">Sobre</h2>
+        </div>
+        <div class="conteudo sobre">
+          <div class="rev">
+            <p>
+              Sou desenvolvedor full stack e estudante de Sistemas de Informação na PUC Minas.
+              No dia a dia trabalho no front-end com React, Vue e Tailwind, conectando as interfaces
+              a back-ends em C# e Python por meio de APIs REST e bancos SQL.
+            </p>
+            <p>
+              O que me interessa de verdade é a parte estrutural: arquitetura, padrões de projeto,
+              organização de código e testes automatizados. Na dti digital isso virou prática —
+              TDD, análise de qualidade com SonarQube e revisão de código como rotina, não como etapa final.
+            </p>
+            <p>
+              Antes da graduação fiz o técnico em Design e Comunicação Visual no SENAI, e essa formação
+              ainda aparece em como penso interfaces. Também dou aula de Lógica de Programação com Python
+              no Projeto Beira Linha, extensão da PUC Minas voltada a comunidades em situação de
+              vulnerabilidade — explicar conceito difícil em palavra simples é um treino que volta
+              direto para o trabalho técnico.
+            </p>
+          </div>
+          <aside class="destaque rev">
+            <h3>Números</h3>
+            <dl>
+              <div>
+                <dt>Experiência</dt>
+                <dd>2 anos em estágio</dd>
+              </div>
+              <div>
+                <dt>Cobertura de testes</dt>
+                <dd>+8%</dd>
+              </div>
+              <div>
+                <dt>Duplicação de código</dt>
+                <dd>−10%</dd>
+              </div>
+              <div>
+                <dt>Olimpíada de Programação</dt>
+                <dd>2× premiado</dd>
+              </div>
+              <div>
+                <dt>Hackathons</dt>
+                <dd>1º lugar · Top 10</dd>
+              </div>
+              <div>
+                <dt>Formatura</dt>
+                <dd>12/2026</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIÊNCIA -->
+    <section id="experiencia" aria-labelledby="experiencia-titulo">
+      <div class="wrap">
+        <div class="cabeca rev"><span class="marcador" aria-hidden="true"></span>
+          <h2 id="experiencia-titulo">Experiência</h2>
+        </div>
+        <div class="conteudo">
+
+          <article class="exp rev">
+            <div class="quando">ago 2025 — hoje</div>
+            <div>
+              <h3>Desenvolvedor Estagiário</h3>
+              <p class="onde"><em>dti digital</em> · Belo Horizonte, MG</p>
+              <ul>
+                <li>Desenvolvimento e manutenção de interfaces web em React, com foco em componentes reutilizáveis.</li>
+                <li>Testes automatizados com Jest e aplicação de TDD durante o desenvolvimento de funcionalidades.</li>
+                <li>SonarQube para análise de qualidade: redução de 10% na duplicação e aumento de 8% na cobertura de
+                  testes.</li>
+                <li>Projetos envolvendo MCP para integração entre sistemas baseados em agentes.</li>
+                <li>Uso de IA assistida (Copilot) com prompt engineering aplicado ao fluxo de desenvolvimento.</li>
+                <li>Rotina ágil em Scrum: cerimônias, entregas iterativas e code review.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="exp rev">
+            <div class="quando">jul 2024 — ago 2025</div>
+            <div>
+              <h3>Desenvolvedor Estagiário Full Stack</h3>
+              <p class="onde"><em>Deltaprice Serviços Contábeis</em> · Belo Horizonte, MG</p>
+              <ul>
+                <li>Aplicações internas em Python para automação de processos da operação.</li>
+                <li>Aplicativo mobile em Flutter para apoio às rotinas internas.</li>
+                <li>Containerização e deploy de aplicações com Docker.</li>
+                <li>Serviço web em React integrado ao Firebase para gerenciamento de dados.</li>
+                <li>Participação na gestão da infraestrutura de TI da empresa.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="exp rev">
+            <div class="quando">em curso</div>
+            <div>
+              <h3>Professor Extensionista</h3>
+              <p class="onde"><em>Projeto Beira Linha · PUC Minas</em></p>
+              <ul>
+                <li>Aulas de Lógica de Programação com Python e Programação Web.</li>
+                <li>Turmas formadas por moradores de comunidades em situação de vulnerabilidade.</li>
+                <li>Material e explicações construídos do zero para quem nunca programou.</li>
+              </ul>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJETOS -->
+    <section id="projetos" aria-labelledby="projetos-titulo">
+      <div class="wrap">
+        <div class="cabeca rev"><span class="marcador" aria-hidden="true"></span>
+          <h2 id="projetos-titulo">Projetos</h2>
+        </div>
+      </div>
+      <div class="wrap conteudo">
+        <div class="projetos rev">
+
+          <article class="proj">
+            <p class="estado">Open source · ativo</p>
+            <h3>Autograder</h3>
+            <p>Ferramenta de correção automática de tarefas acadêmicas, mantida em comunidade.</p>
+            <ul>
+              <li>Funcionalidades novas em Python</li>
+              <li>Melhoria de pipelines e testes unitários</li>
+              <li>Participação em code review</li>
+              <li>Docker para padronizar ambientes</li>
+            </ul>
+            <div class="tags"><span class="tag">Python</span><span class="tag">Docker</span><span class="tag">CI</span>
+            </div>
+          </article>
+
+          <article class="proj">
+            <p class="estado">Cliente · ativo</p>
+            <h3>Consultoria 1to1</h3>
+            <p>Aplicação web de gestão e análise de dados de clientes para consultoria individual.</p>
+            <ul>
+              <li>Front-end em Vue.js, orientado a componentização</li>
+              <li>Supabase para banco de dados e autenticação</li>
+              <li>Firebase para recursos em tempo real</li>
+              <li>Arquitetura em nuvem, sem servidor próprio</li>
+            </ul>
+            <div class="tags"><span class="tag">Vue.js</span><span class="tag">Supabase</span><span
+                class="tag">Firebase</span></div>
+          </article>
+
+          <article class="proj">
+            <p class="estado">Pessoal</p>
+            <h3>Sistema de Estoque</h3>
+            <p>Aplicação web para controle real de armazenamento e movimentação de produtos.</p>
+            <ul>
+              <li>Front-end em React + Tailwind</li>
+              <li>Integração com API externa</li>
+              <li>Arquitetura MVC</li>
+              <li>Autenticação e persistência em banco</li>
+            </ul>
+            <div class="tags"><span class="tag">React</span><span class="tag">Tailwind</span><span
+                class="tag">MVC</span></div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- HABILIDADES -->
+    <section id="habilidades" aria-labelledby="habilidades-titulo">
+      <div class="wrap">
+        <div class="cabeca rev"><span class="marcador" aria-hidden="true"></span>
+          <h2 id="habilidades-titulo">Habilidades</h2>
+        </div>
+        <div class="conteudo">
+          <div class="skills rev">
+            <div class="skill">
+              <h3>Linguagens</h3>
+              <ul>
+                <li>Python</li>
+                <li>JavaScript</li>
+                <li>TypeScript</li>
+                <li>C#</li>
+                <li>PHP</li>
+                <li>SQL</li>
+              </ul>
+            </div>
+            <div class="skill">
+              <h3>Front-end</h3>
+              <ul>
+                <li>React</li>
+                <li>Vue</li>
+                <li>Tailwind</li>
+                <li>HTML · CSS</li>
+              </ul>
+            </div>
+            <div class="skill">
+              <h3>Back-end &amp; dados</h3>
+              <ul>
+                <li>Node.js</li>
+                <li>FastAPI</li>
+                <li>Supabase</li>
+                <li>Firebase</li>
+              </ul>
+            </div>
+            <div class="skill">
+              <h3>Qualidade</h3>
+              <ul>
+                <li>TDD</li>
+                <li>Jest · Vitest</li>
+                <li>SonarQube</li>
+                <li>Code review</li>
+              </ul>
+            </div>
+            <div class="skill">
+              <h3>DevOps</h3>
+              <ul>
+                <li>Docker</li>
+                <li>Linux</li>
+                <li>Git · GitHub</li>
+                <li>Pipelines CI</li>
+              </ul>
+            </div>
+            <div class="skill">
+              <h3>Mobile</h3>
+              <ul>
+                <li>Flutter</li>
+                <li>React Native</li>
+              </ul>
+            </div>
+            <div class="skill">
+              <h3>Processo</h3>
+              <ul>
+                <li>Scrum</li>
+                <li>Kanban</li>
+                <li>Pair programming</li>
+              </ul>
+            </div>
+            <div class="skill">
+              <h3>Nuvem &amp; redes</h3>
+              <ul>
+                <li>AWS Cloud Foundations</li>
+                <li>CCNA1 · Cisco</li>
+                <li>Network Defense</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RECONHECIMENTOS -->
+    <section id="reconhecimentos" aria-labelledby="reconhecimentos-titulo">
+      <div class="wrap">
+        <div class="cabeca rev"><span class="marcador" aria-hidden="true"></span>
+          <h2 id="reconhecimentos-titulo">Reconhecimentos</h2>
+        </div>
+        <div class="conteudo premios">
+          <div class="rev">
+            <div class="premio">
+              <div class="pos">3º &amp; 6º</div>
+              <h3>Olimpíada de Programação — PUC Minas</h3>
+              <p>Duas edições premiadas entre 60 participantes. Soluções em Python sob restrição de tempo, com foco em
+                modularidade e performance.</p>
+            </div>
+            <div class="premio">
+              <div class="pos">1º</div>
+              <h3>Hackathon DSI01 — Grau Técnico</h3>
+              <p>Primeiro lugar entre 20 equipes, com a solução em Python mais completa e modular da competição.</p>
+            </div>
+            <div class="premio">
+              <div class="pos">Top 10</div>
+              <h3>Hackathon Desafio ODS — PUC Minas</h3>
+              <p>Entre 135 grupos, na ideação de software para negócio sustentável.</p>
+            </div>
+          </div>
+
+          <div class="certs rev">
+            <h3>Certificações</h3>
+            <ul>
+              <li>Cloud Foundations <em>AWS</em></li>
+              <li>CCNA1 — Fundamentos de redes <em>Cisco</em></li>
+              <li>Network Technician Career Path <em>Cisco</em></li>
+              <li>Network Defense <em>Cisco</em></li>
+              <li>Docker Workshop <em>WebTech</em></li>
+              <li>Linux Workshop <em>WebTech</em></li>
+              <li>HackaTruck MakerSpace <em>—</em></li>
+            </ul>
+            <h3 style="margin-top:28px">Formação</h3>
+            <ul>
+              <li>Bacharelado em Sistemas de Informação <em>PUC Minas · 2023–2026</em></li>
+              <li>Técnico em Design e Comunicação Visual <em>SENAI · 2020–2022</em></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section id="contato" class="contato" aria-labelledby="contato-titulo">
+      <div class="wrap">
+        <div class="cabeca rev"><span class="marcador" aria-hidden="true"></span>
+          <h2 id="contato-titulo">Vamos conversar</h2>
+        </div>
+        <div class="conteudo rev">
+          <p>Estou aberto a oportunidades de desenvolvimento full stack, estágio ou júnior, em Belo Horizonte ou remoto.
+          </p>
+          <div class="links">
+            <a href="mailto:pedrohrm050315@hotmail.com"><span>E-mail</span> pedrohrm050315@hotmail.com</a>
+            <a href="https://www.linkedin.com/in/pedro-resende-dev" target="_blank" rel="noopener"><span>LinkedIn</span>
+              /pedro-resende-dev</a>
+            <a href="https://github.com/sl3nc" target="_blank" rel="noopener"><span>GitHub</span> /sl3nc</a>
+            <a href="./curriculo.pdf" download><span>Currículo</span> baixar PDF</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>Pedro Henrique Resende Menezes</span>
+      <span>Belo Horizonte · MG</span>
+      <span>2026</span>
+    </div>
+  </footer>
+
+  <script>
+    // Menu hambúrguer (mobile)
+    const menuBtn = document.getElementById('menu-btn');
+    const menu = document.getElementById('menu');
+
+    function fecharMenu() {
+      menu.classList.remove('aberto');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.setAttribute('aria-label', 'Abrir menu');
+    }
+
+    function abrirMenu() {
+      menu.classList.add('aberto');
+      menuBtn.setAttribute('aria-expanded', 'true');
+      menuBtn.setAttribute('aria-label', 'Fechar menu');
+    }
+
+    menuBtn.addEventListener('click', () => {
+      const aberto = menuBtn.getAttribute('aria-expanded') === 'true';
+      aberto ? fecharMenu() : abrirMenu();
+    });
+
+    menu.addEventListener('click', (ev) => {
+      if (ev.target.tagName === 'A') fecharMenu();
+    });
+
+    document.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Escape' && menuBtn.getAttribute('aria-expanded') === 'true') {
+        fecharMenu();
+        menuBtn.focus();
+      }
+    });
+
+    document.addEventListener('click', (ev) => {
+      if (menuBtn.getAttribute('aria-expanded') === 'true' &&
+        !menu.contains(ev.target) && !menuBtn.contains(ev.target)) {
+        fecharMenu();
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 720) fecharMenu();
+    });
+
+    // Revelação suave das seções
+    const alvos = document.querySelectorAll('.rev');
+    const reduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (reduzido || !('IntersectionObserver' in window)) {
+      alvos.forEach(el => el.classList.add('dentro'));
+    } else {
+      const obs = new IntersectionObserver((entradas) => {
+        entradas.forEach(e => {
+          if (e.isIntersecting) { e.target.classList.add('dentro'); obs.unobserve(e.target); }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px' });
+      alvos.forEach(el => obs.observe(el));
+    }
+
+    // A placa cortada reage ao cursor: a dobra gira de leve
+    const placa = document.getElementById('placa-g');
+    if (placa && !reduzido) {
+      const hero = document.querySelector('.hero');
+      hero.addEventListener('mousemove', (ev) => {
+        const r = hero.getBoundingClientRect();
+        const x = (ev.clientX - r.left) / r.width - 0.5;
+        const y = (ev.clientY - r.top) / r.height - 0.5;
+        placa.style.transform = `rotate(${x * 6}deg) translate(${x * 8}px, ${y * 8}px)`;
+        placa.style.transformOrigin = '100px 100px';
+        placa.style.transition = 'transform .35s cubic-bezier(.2,.8,.2,1)';
+      });
+      hero.addEventListener('mouseleave', () => { placa.style.transform = 'none'; });
+    }
+  </script>
+</body>
+
+</html>
