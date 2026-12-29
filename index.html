@@ -6,11 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pedro Henrique Resende Menezes — Desenvolvedor Full Stack</title>
   <meta name="description"
-    content="Desenvolvedor full stack em Belo Horizonte. React, Python e C#, com foco em testes, arquitetura e código que dura.">
+    content="Portfólio de Pedro Resende, desenvolvedor full stack em Belo Horizonte. Projetos com React, Vue, Python e C#, com foco em qualidade, testes e código que dura.">
   <meta name="author" content="Pedro Henrique Resende Menezes">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#1F3BFF">
-  <link rel="canonical" href="https://sl3nc.github.io/">
+  <link rel="canonical" href="https://pedro-resende.dev.br/">
   <link rel="icon"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231F3BFF'/%3E%3Ctext x='16' y='23' font-family='Arial,Helvetica,sans-serif' font-size='20' font-weight='700' fill='%23fff' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
 
@@ -20,12 +20,12 @@
   <meta property="og:site_name" content="Pedro Resende — Dev">
   <meta property="og:title" content="Pedro Henrique Resende Menezes — Desenvolvedor Full Stack">
   <meta property="og:description"
-    content="Desenvolvedor full stack em Belo Horizonte. React, Python e C#, com foco em testes, arquitetura e código que dura.">
-  <meta property="og:url" content="https://sl3nc.github.io/">
+    content="Portfólio de Pedro Resende, desenvolvedor full stack em Belo Horizonte. Projetos com React, Vue, Python e C#, com foco em qualidade, testes e código que dura.">
+  <meta property="og:url" content="https://pedro-resende.dev.br/">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Pedro Henrique Resende Menezes — Desenvolvedor Full Stack">
   <meta name="twitter:description"
-    content="Desenvolvedor full stack em Belo Horizonte. React, Python e C#, com foco em testes, arquitetura e código que dura.">
+    content="Portfólio de Pedro Resende, desenvolvedor full stack em Belo Horizonte. Projetos com React, Vue, Python e C#, com foco em qualidade, testes e código que dura.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,13 +33,15 @@
     href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
     rel="stylesheet">
 
+  <script>document.documentElement.classList.add('js')</script>
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Pedro Henrique Resende Menezes",
     "jobTitle": "Desenvolvedor Full Stack",
-    "url": "https://sl3nc.github.io/",
+    "url": "https://pedro-resende.dev.br/",
     "email": "mailto:pedrohrm050315@hotmail.com",
     "sameAs": [
       "https://www.linkedin.com/in/pedro-resende-dev",
@@ -55,7 +57,7 @@
       "@type": "CollegeOrUniversity",
       "name": "PUC Minas"
     },
-    "knowsAbout": ["React", "Python", "C#", "JavaScript", "TypeScript", "TDD", "SQL"]
+    "knowsAbout": ["React", "Vue", "Python", "C#", "JavaScript", "TypeScript", "TDD", "SQL"]
   }
   </script>
   <style>
@@ -306,17 +308,13 @@
 
     .nome .l2 {
       display: block;
-      padding-left: .06em
-    }
-
-    .nome .l3 {
-      display: block;
+      padding-left: .06em;
       color: var(--azul)
     }
 
     .papel {
       margin: 26px 0 0;
-      max-width: 44ch;
+      max-width: 46ch;
       font-size: clamp(17px, 1.5vw, 20px);
     }
 
@@ -324,7 +322,7 @@
       margin-top: clamp(30px, 5vw, 56px);
       border-top: var(--linha);
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       font-family: var(--mono);
       font-size: 12px;
       letter-spacing: .06em;
@@ -351,13 +349,17 @@
 
     @media(max-width:720px) {
       .hero-rodape {
-        grid-template-columns: repeat(2, 1fr)
+        grid-template-columns: 1fr;
       }
 
       .hero-rodape div {
         border-right: 0;
         border-bottom: 1px solid var(--aco);
         padding-right: 12px
+      }
+
+      .hero-rodape div:last-child {
+        border-bottom: 0
       }
     }
 
@@ -429,81 +431,185 @@
       padding-bottom: clamp(46px, 7vw, 90px)
     }
 
-    /* sobre */
-    .sobre {
+    /* projetos */
+    .feed {
       display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: clamp(28px, 5vw, 72px)
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(16px, 2.2vw, 24px);
     }
 
-    @media(max-width:860px) {
-      .sobre {
+    @media(max-width:820px) {
+      .feed {
         grid-template-columns: 1fr
       }
     }
 
-    .sobre p {
-      margin: 0 0 18px;
-      max-width: 60ch
+    /* filtro de categorias */
+    .filtros {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: clamp(18px, 2.4vw, 28px);
     }
 
-    .sobre p:last-child {
-      margin-bottom: 0
+    .filtro-grupo {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
     }
 
-    .destaque {
-      border: var(--linha);
-      background: var(--paper-hi);
-      padding: 22px 24px;
-      box-shadow: 8px 8px 0 var(--ink);
-      align-self: start;
+    .filtro-rotulo {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--aco-texto);
+      white-space: nowrap;
     }
 
-    .destaque h3 {
+    .filtro-opcoes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filtro {
       font-family: var(--mono);
       font-size: 11px;
-      letter-spacing: .16em;
+      letter-spacing: .08em;
       text-transform: uppercase;
-      margin: 0 0 14px;
+      padding: 9px 12px;
+      border: var(--linha);
+      background: var(--paper-hi);
+      color: var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background .15s ease, color .15s ease, border-color .15s ease;
+    }
+
+    .filtro .contagem {
+      font-size: 10px;
       color: var(--aco-texto);
-      font-weight: 500;
     }
 
-    .destaque dl {
-      margin: 0;
-      font-family: var(--mono);
-      font-size: 13.5px
+    .filtro:hover {
+      border-color: var(--azul);
+      color: var(--azul);
     }
 
-    .destaque div {
+    .filtro.ativo {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fff;
+    }
+
+    .filtro.ativo .contagem {
+      color: rgba(255, 255, 255, .7);
+    }
+
+    .post[hidden] {
+      display: none;
+    }
+
+    .post {
+      border: var(--linha);
+      background: var(--paper-hi);
+      transition: background .18s ease, color .18s ease;
+    }
+
+    .post:hover,
+    .post:focus-within {
+      background: var(--azul);
+      color: #fff;
+    }
+
+    .post-link {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      padding: 26px 26px 24px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .post-meta {
       display: flex;
       justify-content: space-between;
-      gap: 14px;
-      padding: 8px 0;
-      border-top: 1px solid #DEDDD7
+      gap: 16px;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--aco-texto);
     }
 
-    .destaque div:first-child {
-      border-top: 0;
-      padding-top: 0
+    .post:hover .post-meta,
+    .post:hover .ler {
+      color: rgba(255, 255, 255, .76);
     }
 
-    .destaque dt {
-      color: var(--aco-texto)
+    .post h3 {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: clamp(24px, 2.4vw, 32px);
+      letter-spacing: -.02em;
+      line-height: 1.05;
+      margin: 16px 0 10px;
     }
 
-    .destaque dd {
-      margin: 0;
-      text-align: right
+    .post p {
+      margin: 0 0 22px;
+      font-size: 15.5px;
+      line-height: 1.55;
+      color: #33353A;
+      max-width: 48ch;
     }
 
-    /* experiência */
+    .post:hover p {
+      color: rgba(255, 255, 255, .9);
+    }
+
+    .post-foot {
+      margin-top: auto;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .post .ler {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .post .tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .06em;
+      border: 1px solid var(--ink);
+      padding: 3px 8px;
+    }
+
+    .post:hover .tag {
+      border-color: rgba(255, 255, 255, .55);
+      color: #fff;
+    }
+
+    /* trajetória */
     .exp {
       border-top: 1px solid var(--aco);
       display: grid;
       grid-template-columns: 180px 1fr;
       gap: clamp(16px, 4vw, 48px);
-      padding: 28px 0
+      padding: 24px 0
     }
 
     .exp:first-of-type {
@@ -514,7 +620,7 @@
     @media(max-width:760px) {
       .exp {
         grid-template-columns: 1fr;
-        gap: 10px
+        gap: 8px
       }
     }
 
@@ -523,13 +629,13 @@
       font-size: 12.5px;
       letter-spacing: .05em;
       color: var(--aco-texto);
-      padding-top: 6px
+      padding-top: 5px
     }
 
     .exp h3 {
       font-family: var(--display);
       font-weight: 800;
-      font-size: clamp(22px, 2.6vw, 30px);
+      font-size: clamp(22px, 2.4vw, 28px);
       letter-spacing: -.02em;
       margin: 0 0 2px;
       line-height: 1.1
@@ -539,7 +645,7 @@
       font-family: var(--mono);
       font-size: 12.5px;
       letter-spacing: .05em;
-      margin: 0 0 14px
+      margin: 0 0 10px
     }
 
     .exp .onde em {
@@ -547,260 +653,56 @@
       color: var(--azul)
     }
 
-    .exp ul {
+    .exp p {
       margin: 0;
-      padding: 0;
-      list-style: none;
-      max-width: 64ch
-    }
-
-    .exp li {
-      position: relative;
-      padding-left: 20px;
-      margin-bottom: 7px
-    }
-
-    .exp li::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: .62em;
-      width: 7px;
-      height: 7px;
-      background: var(--ink)
-    }
-
-    .exp li:last-child {
-      margin-bottom: 0
-    }
-
-    /* projetos */
-    .projetos {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0;
-      border-left: var(--linha)
-    }
-
-    @media(max-width:900px) {
-      .projetos {
-        grid-template-columns: 1fr;
-        border-left: 0
-      }
-    }
-
-    .proj {
-      border: var(--linha);
-      border-left: 0;
-      padding: 26px 24px 24px;
-      background: var(--paper-hi);
-      display: flex;
-      flex-direction: column;
-      transition: background .18s ease, color .18s ease;
-    }
-
-    @media(max-width:900px) {
-      .proj {
-        border-left: var(--linha);
-        border-top: 0
-      }
-
-      .proj:first-child {
-        border-top: var(--linha)
-      }
-    }
-
-    .proj:hover {
-      background: var(--azul);
-      color: #fff
-    }
-
-    .proj:hover .tag {
-      border-color: rgba(255, 255, 255, .55);
-      color: #fff
-    }
-
-    .proj:hover .estado {
-      color: rgba(255, 255, 255, .7)
-    }
-
-    .proj .estado {
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-      color: var(--aco-texto)
-    }
-
-    .proj h3 {
-      font-family: var(--display);
-      font-weight: 800;
-      font-size: 26px;
-      letter-spacing: -.02em;
-      margin: 10px 0 10px;
-      line-height: 1.05
-    }
-
-    .proj p {
-      margin: 0 0 18px;
+      max-width: 64ch;
       font-size: 15.5px;
-      line-height: 1.55
+      color: #33353A;
     }
 
-    .proj ul {
-      margin: 0 0 22px;
-      padding: 0;
-      list-style: none;
-      font-size: 14.5px
+    /* stack */
+    .stack {
+      border-top: var(--linha);
     }
 
-    .proj ul li {
-      padding: 5px 0;
-      border-top: 1px solid rgba(23, 24, 26, .14)
-    }
-
-    .proj:hover ul li {
-      border-top-color: rgba(255, 255, 255, .28)
-    }
-
-    .tags {
-      margin-top: auto;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px
-    }
-
-    .tag {
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: .06em;
-      border: 1px solid var(--ink);
-      padding: 3px 8px;
-    }
-
-    /* habilidades */
-    .skills {
+    .stack-grupo {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1px;
-      background: var(--aco);
-      border: var(--linha)
+      grid-template-columns: 200px 1fr;
+      gap: clamp(16px, 3vw, 40px);
+      padding: 20px 0;
+      border-bottom: 1px solid var(--aco);
+      align-items: baseline;
     }
 
-    @media(max-width:900px) {
-      .skills {
-        grid-template-columns: repeat(2, 1fr)
+    .stack-grupo:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .stack-grupo:first-child {
+      padding-top: 0;
+    }
+
+    @media(max-width:660px) {
+      .stack-grupo {
+        grid-template-columns: 1fr;
+        gap: 8px
       }
     }
 
-    @media(max-width:520px) {
-      .skills {
-        grid-template-columns: 1fr
-      }
-    }
-
-    .skill {
-      background: var(--paper);
-      padding: 20px 22px 24px
-    }
-
-    .skill h3 {
+    .stack-grupo h3 {
       font-family: var(--mono);
       font-size: 11px;
       letter-spacing: .16em;
       text-transform: uppercase;
       color: var(--azul);
-      margin: 0 0 12px;
+      margin: 0;
       font-weight: 500
     }
 
-    .skill ul {
+    .stack-grupo p {
       margin: 0;
-      padding: 0;
-      list-style: none;
-      font-size: 15.5px
-    }
-
-    .skill li {
-      padding: 3px 0
-    }
-
-    /* reconhecimentos */
-    .premios {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: clamp(24px, 4vw, 60px)
-    }
-
-    @media(max-width:860px) {
-      .premios {
-        grid-template-columns: 1fr
-      }
-    }
-
-    .premio {
-      border-top: 1px solid var(--aco);
-      padding: 20px 0
-    }
-
-    .premio:first-child {
-      border-top: 0;
-      padding-top: 0
-    }
-
-    .premio .pos {
-      font-family: var(--display);
-      font-weight: 800;
-      font-size: clamp(34px, 4.5vw, 52px);
-      line-height: 1;
-      letter-spacing: -.03em;
-      color: var(--azul)
-    }
-
-    .premio h3 {
-      font-size: 17px;
-      font-weight: 600;
-      margin: 8px 0 4px
-    }
-
-    .premio p {
-      margin: 0;
-      font-size: 15px;
-      color: #4A4C50;
-      max-width: 46ch
-    }
-
-    .certs {
-      font-family: var(--mono);
-      font-size: 13px;
-      line-height: 2
-    }
-
-    .certs h3 {
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: .16em;
-      text-transform: uppercase;
-      color: var(--aco-texto);
-      margin: 0 0 10px;
-      font-weight: 500
-    }
-
-    .certs li {
-      list-style: none;
-      border-bottom: 1px solid #DEDDD7;
-      padding: 6px 0
-    }
-
-    .certs ul {
-      margin: 0;
-      padding: 0
-    }
-
-    .certs em {
-      font-style: normal;
-      color: var(--aco-texto);
-      float: right
+      font-size: 15.5px;
     }
 
     /* contato */
@@ -818,31 +720,11 @@
       color: #fff
     }
 
-    .contato .conteudo {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 40px;
-      align-items: end
-    }
-
-    @media(max-width:860px) {
-      .contato .conteudo {
-        grid-template-columns: 1fr;
-        align-items: start
-      }
-    }
-
-    .contato p {
-      margin: 0;
-      max-width: 40ch;
-      font-size: 18px;
-      color: rgba(255, 255, 255, .86)
-    }
-
     .links {
       display: flex;
       flex-direction: column;
       gap: 10px;
+      width: min(100%, 440px);
       font-family: var(--mono);
       font-size: 15px
     }
@@ -883,20 +765,20 @@
       flex-wrap: wrap
     }
 
-    /* revelação */
-    .rev {
+    /* revelação (só esconde quando o JS está ativo) */
+    .js .rev {
       opacity: 0;
       transform: translateY(18px);
       transition: opacity .6s ease, transform .6s ease
     }
 
-    .rev.dentro {
+    .js .rev.dentro {
       opacity: 1;
       transform: none
     }
 
     @media(prefers-reduced-motion:reduce) {
-      .rev {
+      .js .rev {
         opacity: 1;
         transform: none;
         transition: none
@@ -919,10 +801,9 @@
         <span class="menu-btn-barra"></span>
       </button>
       <nav class="menu" id="menu" aria-label="Seções">
-        <a href="#sobre">Sobre</a>
-        <a href="#experiencia">Experiência</a>
         <a href="#projetos">Projetos</a>
-        <a href="#habilidades">Habilidades</a>
+        <a href="#trajetoria">Trajetória</a>
+        <a href="#stack">Stack</a>
         <a href="#contato">Contato</a>
       </nav>
     </div>
@@ -935,15 +816,15 @@
       <div class="wrap">
         <div class="hero-grid">
           <div>
-            <p class="eyebrow">Belo Horizonte, MG <span>—</span> Full Stack <span>—</span> React · Python · C#</p>
+            <p class="eyebrow">Belo Horizonte, MG <span>—</span> Desenvolvedor Full Stack</p>
             <h1 class="nome">
               Pedro
               <span class="l2">Resende</span>
-              <span class="l3">Menezes</span>
             </h1>
             <p class="papel">
-              Escrevo aplicações web que outras pessoas conseguem manter depois de mim.
-              Testes, arquitetura e código legível são a parte do trabalho que eu levo mais a sério.
+              Desenvolvedor full stack focado em construir aplicações escaláveis e de fácil manutenção
+              em contextos internacionais, com atuação em performance e qualidade de e-commerce,
+              captação de leads e desenvolvimento com agentes de código.
             </p>
           </div>
 
@@ -962,125 +843,8 @@
 
         <div class="hero-rodape">
           <div><strong>Atual</strong>dti digital</div>
-          <div><strong>Formação</strong>PUC Minas · SI</div>
-          <div><strong>Também</strong>Professor · Beira Linha</div>
-          <div><strong>Idiomas</strong>PT nativo · EN avançado</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SOBRE -->
-    <section id="sobre" aria-labelledby="sobre-titulo">
-      <div class="wrap">
-        <div class="cabeca rev"><span class="marcador" aria-hidden="true"></span>
-          <h2 id="sobre-titulo">Sobre</h2>
-        </div>
-        <div class="conteudo sobre">
-          <div class="rev">
-            <p>
-              Sou desenvolvedor full stack e estudante de Sistemas de Informação na PUC Minas.
-              No dia a dia trabalho no front-end com React, Vue e Tailwind, conectando as interfaces
-              a back-ends em C# e Python por meio de APIs REST e bancos SQL.
-            </p>
-            <p>
-              O que me interessa de verdade é a parte estrutural: arquitetura, padrões de projeto,
-              organização de código e testes automatizados. Na dti digital isso virou prática —
-              TDD, análise de qualidade com SonarQube e revisão de código como rotina, não como etapa final.
-            </p>
-            <p>
-              Antes da graduação fiz o técnico em Design e Comunicação Visual no SENAI, e essa formação
-              ainda aparece em como penso interfaces. Também dou aula de Lógica de Programação com Python
-              no Projeto Beira Linha, extensão da PUC Minas voltada a comunidades em situação de
-              vulnerabilidade — explicar conceito difícil em palavra simples é um treino que volta
-              direto para o trabalho técnico.
-            </p>
-          </div>
-          <aside class="destaque rev">
-            <h3>Números</h3>
-            <dl>
-              <div>
-                <dt>Experiência</dt>
-                <dd>2 anos em estágio</dd>
-              </div>
-              <div>
-                <dt>Cobertura de testes</dt>
-                <dd>+8%</dd>
-              </div>
-              <div>
-                <dt>Duplicação de código</dt>
-                <dd>−10%</dd>
-              </div>
-              <div>
-                <dt>Olimpíada de Programação</dt>
-                <dd>2× premiado</dd>
-              </div>
-              <div>
-                <dt>Hackathons</dt>
-                <dd>1º lugar · Top 10</dd>
-              </div>
-              <div>
-                <dt>Formatura</dt>
-                <dd>12/2026</dd>
-              </div>
-            </dl>
-          </aside>
-        </div>
-      </div>
-    </section>
-
-    <!-- EXPERIÊNCIA -->
-    <section id="experiencia" aria-labelledby="experiencia-titulo">
-      <div class="wrap">
-        <div class="cabeca rev"><span class="marcador" aria-hidden="true"></span>
-          <h2 id="experiencia-titulo">Experiência</h2>
-        </div>
-        <div class="conteudo">
-
-          <article class="exp rev">
-            <div class="quando">ago 2025 — hoje</div>
-            <div>
-              <h3>Desenvolvedor Estagiário</h3>
-              <p class="onde"><em>dti digital</em> · Belo Horizonte, MG</p>
-              <ul>
-                <li>Desenvolvimento e manutenção de interfaces web em React, com foco em componentes reutilizáveis.</li>
-                <li>Testes automatizados com Jest e aplicação de TDD durante o desenvolvimento de funcionalidades.</li>
-                <li>SonarQube para análise de qualidade: redução de 10% na duplicação e aumento de 8% na cobertura de
-                  testes.</li>
-                <li>Projetos envolvendo MCP para integração entre sistemas baseados em agentes.</li>
-                <li>Uso de IA assistida (Copilot) com prompt engineering aplicado ao fluxo de desenvolvimento.</li>
-                <li>Rotina ágil em Scrum: cerimônias, entregas iterativas e code review.</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="exp rev">
-            <div class="quando">jul 2024 — ago 2025</div>
-            <div>
-              <h3>Desenvolvedor Estagiário Full Stack</h3>
-              <p class="onde"><em>Deltaprice Serviços Contábeis</em> · Belo Horizonte, MG</p>
-              <ul>
-                <li>Aplicações internas em Python para automação de processos da operação.</li>
-                <li>Aplicativo mobile em Flutter para apoio às rotinas internas.</li>
-                <li>Containerização e deploy de aplicações com Docker.</li>
-                <li>Serviço web em React integrado ao Firebase para gerenciamento de dados.</li>
-                <li>Participação na gestão da infraestrutura de TI da empresa.</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="exp rev">
-            <div class="quando">em curso</div>
-            <div>
-              <h3>Professor Extensionista</h3>
-              <p class="onde"><em>Projeto Beira Linha · PUC Minas</em></p>
-              <ul>
-                <li>Aulas de Lógica de Programação com Python e Programação Web.</li>
-                <li>Turmas formadas por moradores de comunidades em situação de vulnerabilidade.</li>
-                <li>Material e explicações construídos do zero para quem nunca programou.</li>
-              </ul>
-            </div>
-          </article>
-
+          <div><strong>Formação</strong>PUC Minas · Sistemas de Informação</div>
+          <div><strong>Foco</strong>Interfaces, APIs e qualidade de software</div>
         </div>
       </div>
     </section>
@@ -1092,180 +856,506 @@
           <h2 id="projetos-titulo">Projetos</h2>
         </div>
       </div>
-      <div class="wrap conteudo">
-        <div class="projetos rev">
-
-          <article class="proj">
-            <p class="estado">Open source · ativo</p>
-            <h3>Autograder</h3>
-            <p>Ferramenta de correção automática de tarefas acadêmicas, mantida em comunidade.</p>
-            <ul>
-              <li>Funcionalidades novas em Python</li>
-              <li>Melhoria de pipelines e testes unitários</li>
-              <li>Participação em code review</li>
-              <li>Docker para padronizar ambientes</li>
-            </ul>
-            <div class="tags"><span class="tag">Python</span><span class="tag">Docker</span><span class="tag">CI</span>
+      <div class="wrap">
+        <div class="filtros rev">
+          <div class="filtro-grupo" role="group" aria-label="Filtrar projetos por tecnologia">
+            <span class="filtro-rotulo">Tecnologias</span>
+            <div class="filtro-opcoes">
+          <button type="button" class="filtro ativo" data-grupo="stack" data-valor="todas" aria-pressed="true">Todas <span class="contagem">26</span></button>
+          <button type="button" class="filtro" data-grupo="stack" data-valor="Python" aria-pressed="false">Python <span class="contagem">0</span></button>
+          <button type="button" class="filtro" data-grupo="stack" data-valor="C#" aria-pressed="false">C# <span class="contagem">0</span></button>
+          <button type="button" class="filtro" data-grupo="stack" data-valor="JavaScript" aria-pressed="false">JavaScript <span class="contagem">0</span></button>
+          <button type="button" class="filtro" data-grupo="stack" data-valor="React" aria-pressed="false">React <span class="contagem">0</span></button>
+          <button type="button" class="filtro" data-grupo="stack" data-valor="Astro" aria-pressed="false">Astro <span class="contagem">0</span></button>
+          <button type="button" class="filtro" data-grupo="stack" data-valor="C" aria-pressed="false">C <span class="contagem">0</span></button>
+          <button type="button" class="filtro" data-grupo="stack" data-valor="Flutter" aria-pressed="false">Flutter <span class="contagem">0</span></button>
+          <button type="button" class="filtro" data-grupo="stack" data-valor="HTML" aria-pressed="false">HTML <span class="contagem">0</span></button>
+          <button type="button" class="filtro" data-grupo="stack" data-valor="TypeScript" aria-pressed="false">TypeScript <span class="contagem">0</span></button>
+          <button type="button" class="filtro" data-grupo="stack" data-valor="Vue.js" aria-pressed="false">Vue.js <span class="contagem">0</span></button>
             </div>
+          </div>
+          <div class="filtro-grupo" role="group" aria-label="Filtrar projetos por tipo de projeto">
+            <span class="filtro-rotulo">Tipo de projeto</span>
+            <div class="filtro-opcoes">
+          <button type="button" class="filtro ativo" data-grupo="tipo" data-valor="todos" aria-pressed="true">Todos <span class="contagem">26</span></button>
+          <button type="button" class="filtro" data-grupo="tipo" data-valor="Estudo" aria-pressed="false">Estudo <span class="contagem">0</span></button>
+          <button type="button" class="filtro" data-grupo="tipo" data-valor="Web" aria-pressed="false">Web <span class="contagem">0</span></button>
+          <button type="button" class="filtro" data-grupo="tipo" data-valor="Desktop" aria-pressed="false">Desktop <span class="contagem">0</span></button>
+          <button type="button" class="filtro" data-grupo="tipo" data-valor="Mobile" aria-pressed="false">Mobile <span class="contagem">0</span></button>
+          <button type="button" class="filtro" data-grupo="tipo" data-valor="Automação" aria-pressed="false">Automação <span class="contagem">0</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="wrap conteudo">
+        <div class="feed rev">
+          <article class="post" data-categoria="Estudo" data-stack="Python" data-tipo="Estudo">
+            <a class="post-link" href="projetos/autograder.html">
+              <div class="post-meta">
+                <span>01</span>
+                <span>Estudo · open source · Python</span>
+              </div>
+              <h3>Autograder</h3>
+              <p>Plataforma de correção de atividades acadêmicas, desenvolvida e evoluída em comunidade.</p>
+              <div class="post-foot">
+                <div class="tags"><span class="tag">Python</span><span class="tag">CI/CD</span><span class="tag">Docker</span></div>
+                <span class="ler">Ver detalhes <span aria-hidden="true">→</span></span>
+              </div>
+            </a>
           </article>
 
-          <article class="proj">
-            <p class="estado">Cliente · ativo</p>
-            <h3>Consultoria 1to1</h3>
-            <p>Aplicação web de gestão e análise de dados de clientes para consultoria individual.</p>
-            <ul>
-              <li>Front-end em Vue.js, orientado a componentização</li>
-              <li>Supabase para banco de dados e autenticação</li>
-              <li>Firebase para recursos em tempo real</li>
-              <li>Arquitetura em nuvem, sem servidor próprio</li>
-            </ul>
-            <div class="tags"><span class="tag">Vue.js</span><span class="tag">Supabase</span><span
-                class="tag">Firebase</span></div>
+          <article class="post" data-categoria="Pessoal" data-stack="Python" data-tipo="Desktop">
+            <a class="post-link" href="projetos/extrato-auto.html">
+              <div class="post-meta">
+                <span>02</span>
+                <span>Pessoal · open source · Python</span>
+              </div>
+              <h3>Extrato Auto</h3>
+              <p>Aplicação desktop que converte e padroniza extratos bancários de diferentes bancos brasileiros.</p>
+              <div class="post-foot">
+                <div class="tags"><span class="tag">Python</span><span class="tag">PySide6</span><span class="tag">MySQL</span></div>
+                <span class="ler">Ver detalhes <span aria-hidden="true">→</span></span>
+              </div>
+            </a>
           </article>
 
-          <article class="proj">
-            <p class="estado">Pessoal</p>
-            <h3>Sistema de Estoque</h3>
-            <p>Aplicação web para controle real de armazenamento e movimentação de produtos.</p>
-            <ul>
-              <li>Front-end em React + Tailwind</li>
-              <li>Integração com API externa</li>
-              <li>Arquitetura MVC</li>
-              <li>Autenticação e persistência em banco</li>
-            </ul>
-            <div class="tags"><span class="tag">React</span><span class="tag">Tailwind</span><span
-                class="tag">MVC</span></div>
+          <article class="post" data-categoria="Hackathon" data-stack="JavaScript|Python" data-tipo="Web">
+            <a class="post-link" href="projetos/martian-atlas.html">
+              <div class="post-meta">
+                <span>03</span>
+                <span>Hackathon · open source · JavaScript</span>
+              </div>
+              <h3>Martian Atlas</h3>
+              <p>Sistema web de navegação e cartografia da cratera Jezero, local de pouso da missão Mars 2020.</p>
+              <div class="post-foot">
+                <div class="tags"><span class="tag">JavaScript</span><span class="tag">HTML5 Canvas</span><span class="tag">Python</span></div>
+                <span class="ler">Ver detalhes <span aria-hidden="true">→</span></span>
+              </div>
+            </a>
           </article>
 
+          <article class="post" data-categoria="Web" data-stack="Astro|React|TypeScript" data-tipo="Web">
+            <a class="post-link" href="projetos/practical-line-web.html">
+              <div class="post-meta">
+                <span>04</span>
+                <span>Web · open source · Astro + React</span>
+              </div>
+              <h3>Practical Line WEB</h3>
+              <p>Site com os roteiros de exercícios do curso de desenvolvimento web do Projeto Beira Linha.</p>
+              <div class="post-foot">
+                <div class="tags"><span class="tag">Astro</span><span class="tag">React</span><span class="tag">TypeScript</span></div>
+                <span class="ler">Ver detalhes <span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+          </article>
+
+          <article class="post" data-categoria="Web" data-stack="Vue.js" data-tipo="Web">
+            <a class="post-link" href="projetos/consultoria-1to1.html">
+              <div class="post-meta">
+                <span>05</span>
+                <span>Web · Vue.js</span>
+              </div>
+              <h3>Consultoria 1to1</h3>
+              <p>Aplicação web de gestão e análise de dados para consultoria individual.</p>
+              <div class="post-foot">
+                <div class="tags"><span class="tag">Vue.js</span><span class="tag">Supabase</span><span class="tag">Firebase</span></div>
+                <span class="ler">Ver detalhes <span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+          </article>
+
+          <article class="post" data-categoria="Pessoal" data-stack="Python" data-tipo="Desktop">
+            <a class="post-link" href="projetos/controle-de-estoque.html">
+              <div class="post-meta">
+                <span>06</span>
+                <span>Pessoal · open source · Python</span>
+              </div>
+              <h3>Controle de Estoque</h3>
+              <p>Sistema desktop de controle de estoque com sincronização em nuvem e relatórios em Excel.</p>
+              <div class="post-foot">
+                <div class="tags"><span class="tag">Python</span><span class="tag">PySide6</span><span class="tag">Firebase</span></div>
+                <span class="ler">Ver detalhes <span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+          </article>
+
+          <article class="post" data-categoria="Automação" data-stack="Python" data-tipo="Automação">
+            <a class="post-link" href="projetos/transit-etl-bi.html">
+              <div class="post-meta">
+                <span>07</span>
+                <span>Automação · open source · Python</span>
+              </div>
+              <h3>Transit ETL BI</h3>
+              <p>Pipeline ETL de acidentes de trânsito para PostgreSQL normalizado, com Docker.</p>
+              <div class="post-foot">
+                <div class="tags"><span class="tag">Python</span><span class="tag">PostgreSQL</span><span class="tag">Docker</span></div>
+                <span class="ler">Ver detalhes <span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+          </article>
+
+          <article class="post" data-categoria="Automação" data-stack="Python" data-tipo="Automação">
+            <a class="post-link" href="projetos/tesouro-alert.html">
+              <div class="post-meta">
+                <span>08</span>
+                <span>Automação · open source · Python</span>
+              </div>
+              <h3>Tesouro Alert</h3>
+              <p>Monitoramento de títulos do Tesouro Direto com alertas personalizados por e-mail.</p>
+              <div class="post-foot">
+                <div class="tags"><span class="tag">Python</span><span class="tag">Selenium</span><span class="tag">SQLite</span></div>
+                <span class="ler">Ver detalhes <span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+          </article>
+
+          <article class="post" data-categoria="Estudo" data-stack="C" data-tipo="Estudo">
+            <a class="post-link" href="projetos/ti-cript-quantum.html">
+              <div class="post-meta">
+                <span>09</span>
+                <span>Estudo · open source · C</span>
+              </div>
+              <h3>TI Cript Quantum</h3>
+              <p>Benchmarks de criptografia pós-quântica (liboqs) e clássica (OpenSSL), escritos em C11.</p>
+              <div class="post-foot">
+                <div class="tags"><span class="tag">C11</span><span class="tag">liboqs</span><span class="tag">OpenSSL</span></div>
+                <span class="ler">Ver detalhes <span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+          </article>
+
+          <article class="post" data-categoria="Automação" data-stack="Python" data-tipo="Desktop|Automação">
+            <a class="post-link" href="projetos/conferencia-auto.html">
+              <div class="post-meta">
+                <span>10</span>
+                <span>Automação · open source · Python</span>
+              </div>
+              <h3>Conferência Auto</h3>
+              <p>Conferência automática de obrigações acessórias fiscais com relatórios em Excel.</p>
+              <div class="post-foot">
+                <div class="tags"><span class="tag">Python</span><span class="tag">Tkinter</span><span class="tag">Excel</span></div>
+                <span class="ler">Ver detalhes <span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+          </article>
+
+          <article class="post" data-categoria="Automação" data-stack="Python" data-tipo="Desktop|Automação">
+            <a class="post-link" href="projetos/pendencias-contabeis.html">
+              <div class="post-meta">
+                <span>11</span>
+                <span>Automação · open source · Python</span>
+              </div>
+              <h3>Pendências Contábeis</h3>
+              <p>Gestão e envio por e-mail de pendências contábeis de empresas.</p>
+              <div class="post-foot">
+                <div class="tags"><span class="tag">Python</span><span class="tag">PySide6</span><span class="tag">MySQL</span></div>
+                <span class="ler">Ver detalhes <span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+          </article>
+
+          <article class="post" data-categoria="Automação" data-stack="Python" data-tipo="Desktop|Automação">
+            <a class="post-link" href="projetos/email-debt.html">
+              <div class="post-meta">
+                <span>12</span>
+                <span>Automação · open source · Python</span>
+              </div>
+              <h3>Email Debt</h3>
+              <p>Cobrança de honorários em aberto com leitura de PDF e envio em massa.</p>
+              <div class="post-foot">
+                <div class="tags"><span class="tag">Python</span><span class="tag">PySide6</span><span class="tag">Selenium</span></div>
+                <span class="ler">Ver detalhes <span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+          </article>
+
+          <article class="post" data-categoria="Automação" data-stack="Python" data-tipo="Desktop|Automação">
+            <a class="post-link" href="projetos/consultor-acessorias.html">
+              <div class="post-meta">
+                <span>13</span>
+                <span>Automação · open source · Python</span>
+              </div>
+              <h3>Consultor Acessorias</h3>
+              <p>Consulta e extração de obrigações de empresas com geração de relatórios.</p>
+              <div class="post-foot">
+                <div class="tags"><span class="tag">Python</span><span class="tag">PySide6</span><span class="tag">Selenium</span></div>
+                <span class="ler">Ver detalhes <span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+          </article>
+
+          <article class="post" data-categoria="Automação" data-stack="Python" data-tipo="Desktop|Automação">
+            <a class="post-link" href="projetos/acompanha-process.html">
+              <div class="post-meta">
+                <span>14</span>
+                <span>Automação · open source · Python</span>
+              </div>
+              <h3>Acompanha Process</h3>
+              <p>Consulta de processos judiciais em tribunais brasileiros a partir de uma planilha Excel.</p>
+              <div class="post-foot">
+                <div class="tags"><span class="tag">Python</span><span class="tag">PySide6</span><span class="tag">Selenium</span></div>
+                <span class="ler">Ver detalhes <span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+          </article>
+
+          <article class="post" data-categoria="Automação" data-stack="Python" data-tipo="Desktop|Automação">
+            <a class="post-link" href="projetos/downloader-dctf.html">
+              <div class="post-meta">
+                <span>15</span>
+                <span>Automação · open source · Python</span>
+              </div>
+              <h3>Downloader DCTF</h3>
+              <p>Download em massa de arquivos DCTF WEB no portal ECAC.</p>
+              <div class="post-foot">
+                <div class="tags"><span class="tag">Python</span><span class="tag">PySide6</span><span class="tag">Selenium</span></div>
+                <span class="ler">Ver detalhes <span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+          </article>
+
+          <article class="post" data-categoria="Automação" data-stack="Python" data-tipo="Desktop|Automação">
+            <a class="post-link" href="projetos/cps-auto.html">
+              <div class="post-meta">
+                <span>16</span>
+                <span>Automação · open source · Python</span>
+              </div>
+              <h3>CPS Auto</h3>
+              <p>Geração automatizada de contratos de prestação de serviços contábeis.</p>
+              <div class="post-foot">
+                <div class="tags"><span class="tag">Python</span><span class="tag">PySide6</span><span class="tag">docxtpl</span></div>
+                <span class="ler">Ver detalhes <span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+          </article>
+
+          <article class="post" data-categoria="Automação" data-stack="Python" data-tipo="Automação">
+            <a class="post-link" href="projetos/relatorio-sender.html">
+              <div class="post-meta">
+                <span>17</span>
+                <span>Automação · open source · Python</span>
+              </div>
+              <h3>Relatório Sender</h3>
+              <p>Gestão de projetos com envio automático de relatórios por e-mail.</p>
+              <div class="post-foot">
+                <div class="tags"><span class="tag">Python</span><span class="tag">JSON</span><span class="tag">SMTP</span></div>
+                <span class="ler">Ver detalhes <span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+          </article>
+
+          <article class="post" data-categoria="Automação" data-stack="Python" data-tipo="Desktop|Automação">
+            <a class="post-link" href="projetos/assinatura-auto.html">
+              <div class="post-meta">
+                <span>18</span>
+                <span>Automação · open source · Python</span>
+              </div>
+              <h3>Assinatura Auto</h3>
+              <p>Geração automática de assinaturas personalizadas em documentos Word.</p>
+              <div class="post-foot">
+                <div class="tags"><span class="tag">Python</span><span class="tag">PySide6</span><span class="tag">docxtpl</span></div>
+                <span class="ler">Ver detalhes <span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+          </article>
+
+          <article class="post" data-categoria="Web" data-stack="React|JavaScript" data-tipo="Web">
+            <a class="post-link" href="projetos/estoque-delta-web.html">
+              <div class="post-meta">
+                <span>19</span>
+                <span>Web · open source · React</span>
+              </div>
+              <h3>Estoque Delta WEB</h3>
+              <p>Aplicação web de estoque desenvolvida em React.</p>
+              <div class="post-foot">
+                <div class="tags"><span class="tag">React</span><span class="tag">JavaScript</span></div>
+                <span class="ler">Ver detalhes <span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+          </article>
+
+          <article class="post" data-categoria="Mobile" data-stack="Flutter" data-tipo="Mobile">
+            <a class="post-link" href="projetos/estoque-delta.html">
+              <div class="post-meta">
+                <span>20</span>
+                <span>Mobile · open source · Flutter</span>
+              </div>
+              <h3>Estoque Delta</h3>
+              <p>Aplicativo mobile de estoque desenvolvido em Flutter.</p>
+              <div class="post-foot">
+                <div class="tags"><span class="tag">Flutter</span><span class="tag">Dart</span></div>
+                <span class="ler">Ver detalhes <span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+          </article>
+
+          <article class="post" data-categoria="Estudo" data-stack="C#" data-tipo="Estudo">
+            <a class="post-link" href="projetos/game-ludo.html">
+              <div class="post-meta">
+                <span>21</span>
+                <span>Estudo · open source · C#</span>
+              </div>
+              <h3>Game Ludo</h3>
+              <p>Recriação do jogo Ludo com regras completas e orientação a objetos.</p>
+              <div class="post-foot">
+                <div class="tags"><span class="tag">C#</span><span class="tag">POO</span></div>
+                <span class="ler">Ver detalhes <span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+          </article>
+
+          <article class="post" data-categoria="Estudo" data-stack="C#" data-tipo="Estudo">
+            <a class="post-link" href="projetos/sistema-de-banco.html">
+              <div class="post-meta">
+                <span>22</span>
+                <span>Estudo · open source · C#</span>
+              </div>
+              <h3>Sistema de Banco</h3>
+              <p>Projeto de sistema bancário em C#.</p>
+              <div class="post-foot">
+                <div class="tags"><span class="tag">C#</span></div>
+                <span class="ler">Ver detalhes <span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+          </article>
+
+          <article class="post" data-categoria="Estudo" data-stack="C#" data-tipo="Estudo|Desktop">
+            <a class="post-link" href="projetos/calculadora-windows-forms.html">
+              <div class="post-meta">
+                <span>23</span>
+                <span>Estudo · open source · C#</span>
+              </div>
+              <h3>Calculadora Windows Forms</h3>
+              <p>Calculadora completa e funcional em Windows Forms.</p>
+              <div class="post-foot">
+                <div class="tags"><span class="tag">C#</span><span class="tag">Windows Forms</span></div>
+                <span class="ler">Ver detalhes <span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+          </article>
+
+          <article class="post" data-categoria="Web" data-stack="JavaScript|C#" data-tipo="Web">
+            <a class="post-link" href="projetos/advinhador-numerico.html">
+              <div class="post-meta">
+                <span>24</span>
+                <span>Web · open source · JavaScript + C#</span>
+              </div>
+              <h3>Advinhador Numérico</h3>
+              <p>Aplicação web que desafia o usuário a adivinhar um número aleatório.</p>
+              <div class="post-foot">
+                <div class="tags"><span class="tag">JavaScript</span><span class="tag">C#</span><span class="tag">.NET 8</span></div>
+                <span class="ler">Ver detalhes <span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+          </article>
+
+          <article class="post" data-categoria="Estudo" data-stack="C#" data-tipo="Estudo">
+            <a class="post-link" href="projetos/jogo-multi-thread.html">
+              <div class="post-meta">
+                <span>25</span>
+                <span>Estudo · open source · C#</span>
+              </div>
+              <h3>Jogo Multi-Thread</h3>
+              <p>Jogo desenvolvido com programação multithread em C#.</p>
+              <div class="post-foot">
+                <div class="tags"><span class="tag">C#</span><span class="tag">Multithreading</span></div>
+                <span class="ler">Ver detalhes <span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+          </article>
+
+          <article class="post" data-categoria="Estudo" data-stack="HTML" data-tipo="Estudo|Web">
+            <a class="post-link" href="projetos/basic-html-website.html">
+              <div class="post-meta">
+                <span>26</span>
+                <span>Estudo · open source · HTML</span>
+              </div>
+              <h3>Basic HTML Website</h3>
+              <p>Site estático introdutório em HTML.</p>
+              <div class="post-foot">
+                <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span></div>
+                <span class="ler">Ver detalhes <span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- HABILIDADES -->
-    <section id="habilidades" aria-labelledby="habilidades-titulo">
+    <!-- TRAJETÓRIA -->
+    <section id="trajetoria" aria-labelledby="trajetoria-titulo">
       <div class="wrap">
         <div class="cabeca rev"><span class="marcador" aria-hidden="true"></span>
-          <h2 id="habilidades-titulo">Habilidades</h2>
+          <h2 id="trajetoria-titulo">Trajetória</h2>
         </div>
         <div class="conteudo">
-          <div class="skills rev">
-            <div class="skill">
-              <h3>Linguagens</h3>
-              <ul>
-                <li>Python</li>
-                <li>JavaScript</li>
-                <li>TypeScript</li>
-                <li>C#</li>
-                <li>PHP</li>
-                <li>SQL</li>
-              </ul>
+
+          <article class="exp rev">
+            <div class="quando">ago 2025 — presente</div>
+            <div>
+              <h3>Desenvolvedor Frontend</h3>
+              <p class="onde"><em>DTI Digital</em> · Belo Horizonte, MG</p>
+              <p>
+                Desenvolvimento e manutenção de e-commerce com mais de 500 mil acessos mensais. Aumento de 15%
+                na cobertura de testes automatizados, análise de ranqueamento em busca com foco em captação de
+                leads e adoção de ferramentas de desenvolvimento assistido por IA em ambiente ágil.
+              </p>
             </div>
-            <div class="skill">
-              <h3>Front-end</h3>
-              <ul>
-                <li>React</li>
-                <li>Vue</li>
-                <li>Tailwind</li>
-                <li>HTML · CSS</li>
-              </ul>
+          </article>
+
+          <article class="exp rev">
+            <div class="quando">jul 2024 — ago 2025</div>
+            <div>
+              <h3>Desenvolvedor Full Stack</h3>
+              <p class="onde"><em>Deltaprice</em> · Belo Horizonte, MG</p>
+              <p>
+                Aplicações internas para automatizar processos e apoiar decisões, com planejamento de arquitetura
+                em nuvem e engenharia de requisitos. Redução de aproximadamente 50% do tempo médio em conferências
+                fiscais.
+              </p>
             </div>
-            <div class="skill">
-              <h3>Back-end &amp; dados</h3>
-              <ul>
-                <li>Node.js</li>
-                <li>FastAPI</li>
-                <li>Supabase</li>
-                <li>Firebase</li>
-              </ul>
+          </article>
+
+          <article class="exp rev">
+            <div class="quando">fev 2026 — presente</div>
+            <div>
+              <h3>Professor Extensionista</h3>
+              <p class="onde"><em>Projeto Beira Linha · PUC Minas</em></p>
+              <p>
+                Aulas de Lógica de Programação e Programação Web com foco em inclusão digital, planejamento e
+                adaptação de conteúdos didáticos e desenvolvimento de comunicação técnica e mentoria.
+              </p>
             </div>
-            <div class="skill">
-              <h3>Qualidade</h3>
-              <ul>
-                <li>TDD</li>
-                <li>Jest · Vitest</li>
-                <li>SonarQube</li>
-                <li>Code review</li>
-              </ul>
-            </div>
-            <div class="skill">
-              <h3>DevOps</h3>
-              <ul>
-                <li>Docker</li>
-                <li>Linux</li>
-                <li>Git · GitHub</li>
-                <li>Pipelines CI</li>
-              </ul>
-            </div>
-            <div class="skill">
-              <h3>Mobile</h3>
-              <ul>
-                <li>Flutter</li>
-                <li>React Native</li>
-              </ul>
-            </div>
-            <div class="skill">
-              <h3>Processo</h3>
-              <ul>
-                <li>Scrum</li>
-                <li>Kanban</li>
-                <li>Pair programming</li>
-              </ul>
-            </div>
-            <div class="skill">
-              <h3>Nuvem &amp; redes</h3>
-              <ul>
-                <li>AWS Cloud Foundations</li>
-                <li>CCNA1 · Cisco</li>
-                <li>Network Defense</li>
-              </ul>
-            </div>
-          </div>
+          </article>
+
         </div>
       </div>
     </section>
 
-    <!-- RECONHECIMENTOS -->
-    <section id="reconhecimentos" aria-labelledby="reconhecimentos-titulo">
+    <!-- STACK -->
+    <section id="stack" aria-labelledby="stack-titulo">
       <div class="wrap">
         <div class="cabeca rev"><span class="marcador" aria-hidden="true"></span>
-          <h2 id="reconhecimentos-titulo">Reconhecimentos</h2>
+          <h2 id="stack-titulo">Stack</h2>
         </div>
-        <div class="conteudo premios">
-          <div class="rev">
-            <div class="premio">
-              <div class="pos">3º &amp; 6º</div>
-              <h3>Olimpíada de Programação — PUC Minas</h3>
-              <p>Duas edições premiadas entre 60 participantes. Soluções em Python sob restrição de tempo, com foco em
-                modularidade e performance.</p>
+        <div class="conteudo">
+          <div class="stack rev">
+            <div class="stack-grupo">
+              <h3>Front-end</h3>
+              <p>React · Vue.js · Astro · JavaScript · TypeScript · HTML · CSS · Tailwind</p>
             </div>
-            <div class="premio">
-              <div class="pos">1º</div>
-              <h3>Hackathon DSI01 — Grau Técnico</h3>
-              <p>Primeiro lugar entre 20 equipes, com a solução em Python mais completa e modular da competição.</p>
+            <div class="stack-grupo">
+              <h3>Back-end &amp; dados</h3>
+              <p>Python · C# · C · Node.js · SQL · PostgreSQL · MySQL · FastAPI · Supabase · Firebase</p>
             </div>
-            <div class="premio">
-              <div class="pos">Top 10</div>
-              <h3>Hackathon Desafio ODS — PUC Minas</h3>
-              <p>Entre 135 grupos, na ideação de software para negócio sustentável.</p>
+            <div class="stack-grupo">
+              <h3>Qualidade &amp; DevOps</h3>
+              <p>Testes automatizados · CI/CD · Code review · Docker · Git</p>
             </div>
-          </div>
-
-          <div class="certs rev">
-            <h3>Certificações</h3>
-            <ul>
-              <li>Cloud Foundations <em>AWS</em></li>
-              <li>CCNA1 — Fundamentos de redes <em>Cisco</em></li>
-              <li>Network Technician Career Path <em>Cisco</em></li>
-              <li>Network Defense <em>Cisco</em></li>
-              <li>Docker Workshop <em>WebTech</em></li>
-              <li>Linux Workshop <em>WebTech</em></li>
-              <li>HackaTruck MakerSpace <em>—</em></li>
-            </ul>
-            <h3 style="margin-top:28px">Formação</h3>
-            <ul>
-              <li>Bacharelado em Sistemas de Informação <em>PUC Minas · 2023–2026</em></li>
-              <li>Técnico em Design e Comunicação Visual <em>SENAI · 2020–2022</em></li>
-            </ul>
+            <div class="stack-grupo">
+              <h3>Práticas</h3>
+              <p>Engenharia de requisitos · Arquitetura em nuvem · Automação de processos · Scrum · Mentoria</p>
+            </div>
           </div>
         </div>
       </div>
@@ -1278,8 +1368,6 @@
           <h2 id="contato-titulo">Vamos conversar</h2>
         </div>
         <div class="conteudo rev">
-          <p>Estou aberto a oportunidades de desenvolvimento full stack, estágio ou júnior, em Belo Horizonte ou remoto.
-          </p>
           <div class="links">
             <a href="mailto:pedrohrm050315@hotmail.com"><span>E-mail</span> pedrohrm050315@hotmail.com</a>
             <a href="https://www.linkedin.com/in/pedro-resende-dev" target="_blank" rel="noopener"><span>LinkedIn</span>
@@ -1345,6 +1433,58 @@
       if (window.innerWidth > 720) fecharMenu();
     });
 
+    // Filtros de projetos por tecnologia e tipo
+    const filtros = document.querySelectorAll('.filtro');
+    const cards = Array.from(document.querySelectorAll('.feed .post'));
+    const estadoFiltros = { stack: 'todas', tipo: 'todos' };
+
+    const valores = (card, chave) => (card.dataset[chave] || '').split('|');
+
+    function combina(card, stack, tipo) {
+      const okStack = stack === 'todas' || valores(card, 'stack').includes(stack);
+      const okTipo = tipo === 'todos' || valores(card, 'tipo').includes(tipo);
+      return okStack && okTipo;
+    }
+
+    function aplicarFiltros() {
+      cards.forEach((card) => {
+        card.hidden = !combina(card, estadoFiltros.stack, estadoFiltros.tipo);
+      });
+
+      filtros.forEach((btn) => {
+        const grupo = btn.dataset.grupo;
+        const valor = btn.dataset.valor;
+        const ativo = estadoFiltros[grupo] === valor;
+        btn.classList.toggle('ativo', ativo);
+        btn.setAttribute('aria-pressed', String(ativo));
+
+        let total;
+        if (grupo === 'stack') {
+          total = cards.filter((card) => {
+            const combinaStack = valor === 'todas' || valores(card, 'stack').includes(valor);
+            return combinaStack && combina(card, 'todas', estadoFiltros.tipo);
+          }).length;
+        } else {
+          total = cards.filter((card) => {
+            const combinaTipo = valor === 'todos' || valores(card, 'tipo').includes(valor);
+            return combinaTipo && combina(card, estadoFiltros.stack, 'todos');
+          }).length;
+        }
+
+        const contagem = btn.querySelector('.contagem');
+        if (contagem) contagem.textContent = total;
+      });
+    }
+
+    filtros.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        estadoFiltros[btn.dataset.grupo] = btn.dataset.valor;
+        aplicarFiltros();
+      });
+    });
+
+    aplicarFiltros();
+
     // Revelação suave das seções
     const alvos = document.querySelectorAll('.rev');
     const reduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1356,8 +1496,26 @@
         entradas.forEach(e => {
           if (e.isIntersecting) { e.target.classList.add('dentro'); obs.unobserve(e.target); }
         });
-      }, { threshold: 0.12, rootMargin: '0px 0px -40px' });
+      }, { threshold: 0, rootMargin: '0px 0px -30px 0px' });
       alvos.forEach(el => obs.observe(el));
+
+      // Garante que o que está na tela apareça mesmo ao voltar direto para #projetos
+      const revelarNaTela = () => {
+        const altura = window.innerHeight || document.documentElement.clientHeight;
+        alvos.forEach(el => {
+          if (el.classList.contains('dentro')) return;
+          const r = el.getBoundingClientRect();
+          if (r.bottom > 0 && r.top < altura) {
+            el.classList.add('dentro');
+            obs.unobserve(el);
+          }
+        });
+      };
+      window.addEventListener('pageshow', revelarNaTela);
+      window.addEventListener('hashchange', revelarNaTela);
+      window.addEventListener('load', revelarNaTela);
+      window.addEventListener('scroll', revelarNaTela, { passive: true });
+      requestAnimationFrame(revelarNaTela);
     }
 
     // A placa cortada reage ao cursor: a dobra gira de leve
