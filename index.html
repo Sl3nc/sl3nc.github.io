@@ -2567,27 +2567,6 @@
         font-size: clamp(38px, 11.5vw, 62px);
       }
 
-      .hero-orb {
-        filter: blur(54px);
-      }
-
-      .hero-orb--rosa {
-        right: 4%;
-        bottom: 8%;
-        width: 300px;
-      }
-
-      .hero-anel {
-        right: -24%;
-        width: 620px;
-        opacity: .55;
-      }
-
-      .hero-orbita {
-        right: -12%;
-        width: 430px;
-      }
-
       .hero-pontos--a {
         top: 2%;
         left: 52%;
@@ -2681,6 +2660,47 @@
         display: none;
       }
 
+    }
+
+    /* performance em celulares e telas de toque */
+    @media (max-width: 760px), (hover: none), (pointer: coarse) {
+      .hero-orb,
+      .hero-anel,
+      .hero-feixe,
+      .hero-orbita,
+      .hero-pontos--b,
+      .hero-mira--a {
+        display: none;
+      }
+
+      .hero-fundo::after {
+        display: none;
+      }
+
+      .ficha {
+        background: var(--superficie);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        transform: none;
+        transition: border-color .25s ease, box-shadow .35s ease;
+        will-change: auto;
+      }
+
+      .ficha.ativa {
+        border-color: var(--borda-forte);
+        box-shadow: var(--sombra);
+      }
+
+      .contato-painel::after,
+      .contato-brilho {
+        filter: none;
+      }
+
+      .menu {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        background: var(--fundo);
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
