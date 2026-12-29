@@ -1109,8 +1109,10 @@
     }
 
     .marquee {
+      position: relative;
       display: flex;
       overflow: hidden;
+      contain: layout paint;
       -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
       mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
     }
@@ -1118,10 +1120,14 @@
     .marquee-trilha {
       display: flex;
       flex: none;
-      align-items: center;
-      justify-content: space-around;
-      min-width: 100%;
+      width: max-content;
       animation: marquee 36s linear infinite;
+    }
+
+    .marquee-grupo {
+      display: flex;
+      flex: none;
+      align-items: center;
     }
 
     .marquee-item {
@@ -1146,13 +1152,18 @@
       background: var(--azul);
     }
 
-    .marquee:hover .marquee-trilha {
+    .marquee:hover .marquee-trilha,
+    .js .marquee.pausado .marquee-trilha {
       animation-play-state: paused;
     }
 
     @keyframes marquee {
+      from {
+        transform: translate3d(0, 0, 0);
+      }
+
       to {
-        transform: translateX(-100%);
+        transform: translate3d(-50%, 0, 0);
       }
     }
 
@@ -2664,6 +2675,32 @@
 
     /* performance em celulares e telas de toque */
     @media (max-width: 760px), (hover: none), (pointer: coarse) {
+      .marquee {
+        -webkit-mask-image: none;
+        mask-image: none;
+      }
+
+      .marquee::before,
+      .marquee::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        z-index: 2;
+        width: 22px;
+        pointer-events: none;
+      }
+
+      .marquee::before {
+        left: 0;
+        background: linear-gradient(90deg, var(--fundo), transparent);
+      }
+
+      .marquee::after {
+        right: 0;
+        background: linear-gradient(270deg, var(--fundo), transparent);
+      }
+
       .hero-orb,
       .hero-anel,
       .hero-feixe,
@@ -2733,6 +2770,7 @@
       .marquee {
         flex-wrap: wrap;
         overflow: visible;
+        contain: none;
         -webkit-mask-image: none;
         mask-image: none;
       }
@@ -2740,11 +2778,15 @@
       .marquee-trilha {
         flex-wrap: wrap;
         justify-content: flex-start;
-        min-width: 0;
+        width: auto;
         animation: none !important;
       }
 
-      .marquee-trilha[aria-hidden="true"] {
+      .marquee-grupo {
+        flex-wrap: wrap;
+      }
+
+      .marquee-grupo[aria-hidden="true"] {
         display: none;
       }
 
@@ -2892,30 +2934,32 @@
       </div>
 
       <div class="wrap faixa-stack" aria-label="Principais tecnologias">
-        <div class="marquee" aria-hidden="true">
+        <div class="marquee pausado" aria-hidden="true">
           <div class="marquee-trilha">
-            <span class="marquee-item">React</span>
-            <span class="marquee-item">Vue.js</span>
-            <span class="marquee-item">Astro</span>
-            <span class="marquee-item">TypeScript</span>
-            <span class="marquee-item">Python</span>
-            <span class="marquee-item">C#</span>
-            <span class="marquee-item">Node.js</span>
-            <span class="marquee-item">PostgreSQL</span>
-            <span class="marquee-item">Docker</span>
-            <span class="marquee-item">Testes automatizados</span>
-          </div>
-          <div class="marquee-trilha" aria-hidden="true">
-            <span class="marquee-item">React</span>
-            <span class="marquee-item">Vue.js</span>
-            <span class="marquee-item">Astro</span>
-            <span class="marquee-item">TypeScript</span>
-            <span class="marquee-item">Python</span>
-            <span class="marquee-item">C#</span>
-            <span class="marquee-item">Node.js</span>
-            <span class="marquee-item">PostgreSQL</span>
-            <span class="marquee-item">Docker</span>
-            <span class="marquee-item">Testes automatizados</span>
+            <div class="marquee-grupo">
+              <span class="marquee-item">React</span>
+              <span class="marquee-item">Vue.js</span>
+              <span class="marquee-item">Astro</span>
+              <span class="marquee-item">TypeScript</span>
+              <span class="marquee-item">Python</span>
+              <span class="marquee-item">C#</span>
+              <span class="marquee-item">Node.js</span>
+              <span class="marquee-item">PostgreSQL</span>
+              <span class="marquee-item">Docker</span>
+              <span class="marquee-item">Testes automatizados</span>
+            </div>
+            <div class="marquee-grupo" aria-hidden="true">
+              <span class="marquee-item">React</span>
+              <span class="marquee-item">Vue.js</span>
+              <span class="marquee-item">Astro</span>
+              <span class="marquee-item">TypeScript</span>
+              <span class="marquee-item">Python</span>
+              <span class="marquee-item">C#</span>
+              <span class="marquee-item">Node.js</span>
+              <span class="marquee-item">PostgreSQL</span>
+              <span class="marquee-item">Docker</span>
+              <span class="marquee-item">Testes automatizados</span>
+            </div>
           </div>
         </div>
         <ul class="sr-only">
@@ -4312,6 +4356,23 @@
             card.style.setProperty('--my', y + '%');
           });
         });
+      })();
+
+      /* ---------- pausa o carrossel fora da tela ---------- */
+      (function () {
+        var marquee = document.querySelector('.marquee');
+        if (!marquee || !('IntersectionObserver' in window)) {
+          if (marquee) marquee.classList.remove('pausado');
+          return;
+        }
+
+        var obs = new IntersectionObserver(function (entradas) {
+          entradas.forEach(function (entrada) {
+            marquee.classList.toggle('pausado', !entrada.isIntersecting);
+          });
+        });
+
+        obs.observe(marquee);
       })();
 
       /* ---------- brilho do hero acompanha o mouse ---------- */
