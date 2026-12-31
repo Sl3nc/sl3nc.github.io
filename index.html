@@ -1239,9 +1239,21 @@
 
     /* ============ projetos ============ */
     .feed {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(14px, 1.8vw, 22px);
+    }
+
+    .feed-destaques,
+    .feed-lista {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: clamp(14px, 1.8vw, 22px);
+    }
+
+    .feed-destaques:not(:has(.projeto:not([hidden]))),
+    .feed-lista:not(:has(.projeto:not([hidden]))) {
+      display: none;
     }
 
     .destaque-card {
@@ -1308,14 +1320,21 @@
       overflow: hidden;
     }
 
-    .capa-arte svg {
+    .capa-arte svg,
+    .capa-arte img {
       display: block;
       width: 100%;
       height: 100%;
       transition: transform .7s var(--ease);
     }
 
-    .destaque-card:hover .capa-arte svg {
+    .capa-arte img {
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .destaque-card:hover .capa-arte svg,
+    .destaque-card:hover .capa-arte img {
       transform: scale(1.035);
     }
 
@@ -2570,7 +2589,8 @@
     }
 
     @media (max-width: 760px) {
-      .feed {
+      .feed-destaques,
+      .feed-lista {
         grid-template-columns: 1fr;
       }
 
@@ -2797,6 +2817,7 @@
       .stack-grupo,
       .contato-links a,
       .capa-arte svg,
+      .capa-arte img,
       .capa-flutua {
         transition: none !important;
       }
@@ -2809,7 +2830,8 @@
         transform: none !important;
       }
 
-      .destaque-card:hover .capa-arte svg {
+      .destaque-card:hover .capa-arte svg,
+      .destaque-card:hover .capa-arte img {
         transform: none !important;
       }
 
@@ -2915,7 +2937,7 @@
           <dl class="ficha-dados">
             <div>
               <dt>Projetos</dt>
-              <dd>26</dd>
+              <dd>23</dd>
             </div>
             <div>
               <dt>Tecnologias</dt>
@@ -2990,20 +3012,21 @@
         <div class="projetos-controles rev">
           <div class="filtros">
             <div class="filtro-opcoes" role="group" aria-label="Filtrar por tipo de projeto">
-              <button type="button" class="filtro ativo" data-tipo="todos" aria-pressed="true">Todos <span class="contagem">26</span></button>
-              <button type="button" class="filtro" data-tipo="Web" aria-pressed="false">Web <span class="contagem">6</span></button>
+              <button type="button" class="filtro ativo" data-tipo="todos" aria-pressed="true">Todos <span class="contagem">23</span></button>
+              <button type="button" class="filtro" data-tipo="Web" aria-pressed="false">Web <span class="contagem">5</span></button>
               <button type="button" class="filtro" data-tipo="Desktop" aria-pressed="false">Desktop <span class="contagem">11</span></button>
               <button type="button" class="filtro" data-tipo="Mobile" aria-pressed="false">Mobile <span class="contagem">1</span></button>
-              <button type="button" class="filtro" data-tipo="Automação" aria-pressed="false">Automação <span class="contagem">11</span></button>
-              <button type="button" class="filtro" data-tipo="Estudo" aria-pressed="false">Estudo <span class="contagem">7</span></button>
+              <button type="button" class="filtro" data-tipo="Automação" aria-pressed="false">Automação <span class="contagem">2</span></button>
+              <button type="button" class="filtro" data-tipo="Estudo" aria-pressed="false">Estudo <span class="contagem">4</span></button>
+              <button type="button" class="filtro" data-tipo="Contribuição" aria-pressed="false">Contribuição <span class="contagem">1</span></button>
             </div>
 
             <span class="select-wrap">
               <label class="sr-only" for="filtro-stack">Filtrar por tecnologia</label>
               <select id="filtro-stack">
-                <option value="todas" data-rotulo="Todas as tecnologias">Todas as tecnologias (26)</option>
-                <option value="Python" data-rotulo="Python">Python (15)</option>
-                <option value="C#" data-rotulo="C#">C# (5)</option>
+                <option value="todas" data-rotulo="Todas as tecnologias">Todas as tecnologias (23)</option>
+                <option value="Python" data-rotulo="Python">Python (14)</option>
+                <option value="C#" data-rotulo="C#">C# (4)</option>
                 <option value="JavaScript" data-rotulo="JavaScript">JavaScript (3)</option>
                 <option value="React" data-rotulo="React">React (2)</option>
                 <option value="Vue.js" data-rotulo="Vue.js">Vue.js (1)</option>
@@ -3011,7 +3034,6 @@
                 <option value="TypeScript" data-rotulo="TypeScript">TypeScript (1)</option>
                 <option value="C" data-rotulo="C">C (1)</option>
                 <option value="Flutter" data-rotulo="Flutter">Flutter (1)</option>
-                <option value="HTML" data-rotulo="HTML">HTML (1)</option>
               </select>
               <svg class="icone-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
             </span>
@@ -3022,743 +3044,587 @@
 
         <div class="feed" id="feed-projetos">
 
-            <article class="destaque-card projeto" data-stack="Python" data-tipo="Estudo">
-              <a class="destaque-link" href="projetos/autograder.html">
-                <div class="destaque-capa" aria-hidden="true">
-                  <div class="capa-janela">
-                    <div class="capa-arte">
-                      <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-                        <defs>
-                          <linearGradient id="ag-fundo" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0" stop-color="#0B1020" />
-                            <stop offset="1" stop-color="#131C39" />
-                          </linearGradient>
-                          <linearGradient id="ag-brilho" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0" stop-color="#5B74FF" />
-                            <stop offset="1" stop-color="#58D7FF" />
-                          </linearGradient>
-                        </defs>
-                        <rect width="640" height="400" fill="url(#ag-fundo)" />
-                        <g opacity=".32" stroke="#26325A" stroke-width="1">
-                          <path d="M0 80H640M0 160H640M0 240H640M0 320H640M80 0V400M160 0V400M240 0V400M320 0V400M400 0V400M480 0V400M560 0V400" />
-                        </g>
-                        <circle cx="560" cy="40" r="170" fill="#5B74FF" opacity=".14" />
+            <div class="feed-destaques">
+                <article class="destaque-card projeto" data-stack="Python" data-tipo="Contribuição">
+                  <a class="destaque-link" href="projetos/autograder.html">
+                    <div class="destaque-capa" aria-hidden="true">
+                      <div class="capa-janela">
+                        <div class="capa-arte">
+                          <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                              <linearGradient id="ag-fundo" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0" stop-color="#0B1020" />
+                                <stop offset="1" stop-color="#131C39" />
+                              </linearGradient>
+                              <linearGradient id="ag-brilho" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0" stop-color="#5B74FF" />
+                                <stop offset="1" stop-color="#58D7FF" />
+                              </linearGradient>
+                            </defs>
+                            <rect width="640" height="400" fill="url(#ag-fundo)" />
+                            <g opacity=".32" stroke="#26325A" stroke-width="1">
+                              <path d="M0 80H640M0 160H640M0 240H640M0 320H640M80 0V400M160 0V400M240 0V400M320 0V400M400 0V400M480 0V400M560 0V400" />
+                            </g>
+                            <circle cx="560" cy="40" r="170" fill="#5B74FF" opacity=".14" />
 
-                        <!-- barra lateral -->
-                        <rect x="44" y="26" width="96" height="348" rx="16" fill="#0F172E" stroke="#26325A" />
-                        <rect x="60" y="44" width="28" height="28" rx="8" fill="url(#ag-brilho)" />
-                        <rect x="60" y="86" width="64" height="8" rx="4" fill="#5B74FF" />
-                        <rect x="60" y="114" width="50" height="7" rx="3.5" fill="#8792B8" opacity=".55" />
-                        <rect x="60" y="140" width="60" height="7" rx="3.5" fill="#8792B8" opacity=".55" />
-                        <rect x="60" y="166" width="44" height="7" rx="3.5" fill="#8792B8" opacity=".55" />
-                        <rect x="60" y="192" width="56" height="7" rx="3.5" fill="#8792B8" opacity=".55" />
-                        <rect x="60" y="218" width="40" height="7" rx="3.5" fill="#8792B8" opacity=".55" />
-                        <rect x="58" y="330" width="68" height="26" rx="9" fill="#5B74FF" opacity=".18" stroke="#5B74FF" stroke-opacity=".5" />
-                        <circle cx="72" cy="343" r="4" fill="#4ADE9B" />
-                        <rect x="82" y="340" width="34" height="6" rx="3" fill="#A8B7FF" />
+                            <!-- barra lateral -->
+                            <rect x="44" y="26" width="96" height="348" rx="16" fill="#0F172E" stroke="#26325A" />
+                            <rect x="60" y="44" width="28" height="28" rx="8" fill="url(#ag-brilho)" />
+                            <rect x="60" y="86" width="64" height="8" rx="4" fill="#5B74FF" />
+                            <rect x="60" y="114" width="50" height="7" rx="3.5" fill="#8792B8" opacity=".55" />
+                            <rect x="60" y="140" width="60" height="7" rx="3.5" fill="#8792B8" opacity=".55" />
+                            <rect x="60" y="166" width="44" height="7" rx="3.5" fill="#8792B8" opacity=".55" />
+                            <rect x="60" y="192" width="56" height="7" rx="3.5" fill="#8792B8" opacity=".55" />
+                            <rect x="60" y="218" width="40" height="7" rx="3.5" fill="#8792B8" opacity=".55" />
+                            <rect x="58" y="330" width="68" height="26" rx="9" fill="#5B74FF" opacity=".18" stroke="#5B74FF" stroke-opacity=".5" />
+                            <circle cx="72" cy="343" r="4" fill="#4ADE9B" />
+                            <rect x="82" y="340" width="34" height="6" rx="3" fill="#A8B7FF" />
 
-                        <!-- cabeçalho -->
-                        <text x="160" y="46" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#8792B8" letter-spacing="1.2">AUTOGRADER / TURMA 2026</text>
-                        <text x="160" y="72" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="700" font-size="24" fill="#F2F5FF">Correção em andamento</text>
-                        <rect x="510" y="42" width="86" height="30" rx="15" fill="#4ADE9B" opacity=".14" stroke="#4ADE9B" stroke-opacity=".5" />
-                        <circle cx="526" cy="57" r="4" fill="#4ADE9B" />
-                        <text x="536" y="61" font-family="IBM Plex Mono, monospace" font-size="10" fill="#7BF0BE">12/12</text>
+                            <!-- cabeçalho -->
+                            <text x="160" y="46" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#8792B8" letter-spacing="1.2">AUTOGRADER / TURMA 2026</text>
+                            <text x="160" y="72" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="700" font-size="24" fill="#F2F5FF">Correção em andamento</text>
+                            <rect x="510" y="42" width="86" height="30" rx="15" fill="#4ADE9B" opacity=".14" stroke="#4ADE9B" stroke-opacity=".5" />
+                            <circle cx="526" cy="57" r="4" fill="#4ADE9B" />
+                            <text x="536" y="61" font-family="IBM Plex Mono, monospace" font-size="10" fill="#7BF0BE">12/12</text>
 
-                        <!-- linhas de correção -->
-                        <rect x="160" y="92" width="436" height="64" rx="14" fill="#111A33" stroke="#26325A" />
-                        <circle cx="188" cy="124" r="13" fill="#4ADE9B" opacity=".16" />
-                        <path d="M182 124l4 4 8-9" fill="none" stroke="#4ADE9B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-                        <rect x="212" y="112" width="150" height="9" rx="4.5" fill="#E7ECFF" opacity=".9" />
-                        <rect x="212" y="130" width="100" height="7" rx="3.5" fill="#8792B8" opacity=".55" />
-                        <rect x="522" y="110" width="58" height="28" rx="9" fill="#5B74FF" opacity=".2" stroke="#5B74FF" stroke-opacity=".55" />
-                        <text x="551" y="128" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#B9C5FF">9.8</text>
+                            <!-- linhas de correção -->
+                            <rect x="160" y="92" width="436" height="64" rx="14" fill="#111A33" stroke="#26325A" />
+                            <circle cx="188" cy="124" r="13" fill="#4ADE9B" opacity=".16" />
+                            <path d="M182 124l4 4 8-9" fill="none" stroke="#4ADE9B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                            <rect x="212" y="112" width="150" height="9" rx="4.5" fill="#E7ECFF" opacity=".9" />
+                            <rect x="212" y="130" width="100" height="7" rx="3.5" fill="#8792B8" opacity=".55" />
+                            <rect x="522" y="110" width="58" height="28" rx="9" fill="#5B74FF" opacity=".2" stroke="#5B74FF" stroke-opacity=".55" />
+                            <text x="551" y="128" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#B9C5FF">9.8</text>
 
-                        <rect x="160" y="168" width="436" height="64" rx="14" fill="#111A33" stroke="#26325A" />
-                        <circle cx="188" cy="200" r="13" fill="#4ADE9B" opacity=".16" />
-                        <path d="M182 200l4 4 8-9" fill="none" stroke="#4ADE9B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-                        <rect x="212" y="188" width="118" height="9" rx="4.5" fill="#E7ECFF" opacity=".9" />
-                        <rect x="212" y="206" width="142" height="7" rx="3.5" fill="#8792B8" opacity=".55" />
+                            <rect x="160" y="168" width="436" height="64" rx="14" fill="#111A33" stroke="#26325A" />
+                            <circle cx="188" cy="200" r="13" fill="#4ADE9B" opacity=".16" />
+                            <path d="M182 200l4 4 8-9" fill="none" stroke="#4ADE9B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                            <rect x="212" y="188" width="118" height="9" rx="4.5" fill="#E7ECFF" opacity=".9" />
+                            <rect x="212" y="206" width="142" height="7" rx="3.5" fill="#8792B8" opacity=".55" />
 
-                        <rect x="160" y="244" width="436" height="64" rx="14" fill="#111A33" stroke="#26325A" />
-                        <circle cx="188" cy="276" r="11" fill="none" stroke="#58D7FF" stroke-width="2.5" stroke-dasharray="34 26" stroke-linecap="round" />
-                        <rect x="212" y="264" width="134" height="9" rx="4.5" fill="#E7ECFF" opacity=".9" />
-                        <rect x="212" y="282" width="86" height="7" rx="3.5" fill="#8792B8" opacity=".55" />
+                            <rect x="160" y="244" width="436" height="64" rx="14" fill="#111A33" stroke="#26325A" />
+                            <circle cx="188" cy="276" r="11" fill="none" stroke="#58D7FF" stroke-width="2.5" stroke-dasharray="34 26" stroke-linecap="round" />
+                            <rect x="212" y="264" width="134" height="9" rx="4.5" fill="#E7ECFF" opacity=".9" />
+                            <rect x="212" y="282" width="86" height="7" rx="3.5" fill="#8792B8" opacity=".55" />
 
-                        <!-- progresso -->
-                        <rect x="160" y="340" width="300" height="8" rx="4" fill="#1B2544" />
-                        <rect x="160" y="340" width="246" height="8" rx="4" fill="url(#ag-brilho)" />
-                        <text x="596" y="348" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10" fill="#8792B8">82%</text>
+                            <!-- progresso -->
+                            <rect x="160" y="340" width="300" height="8" rx="4" fill="#1B2544" />
+                            <rect x="160" y="340" width="246" height="8" rx="4" fill="url(#ag-brilho)" />
+                            <text x="596" y="348" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10" fill="#8792B8">82%</text>
 
-                        <!-- chip flutuante -->
-                        <g class="capa-flutua">
-                          <rect x="372" y="204" width="212" height="42" rx="12" fill="#F2F5FF" />
-                          <circle cx="394" cy="225" r="10" fill="#4ADE9B" opacity=".22" />
-                          <path d="M389 225l3.5 3.5 6-7" fill="none" stroke="#0F9F6E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                          <text x="412" y="229" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" fill="#0B1020">128 testes passando</text>
-                        </g>
-                      </svg>
+                            <!-- chip flutuante -->
+                            <g class="capa-flutua">
+                              <rect x="372" y="204" width="212" height="42" rx="12" fill="#F2F5FF" />
+                              <circle cx="394" cy="225" r="10" fill="#4ADE9B" opacity=".22" />
+                              <path d="M389 225l3.5 3.5 6-7" fill="none" stroke="#0F9F6E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                              <text x="412" y="229" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" fill="#0B1020">128 testes passando</text>
+                            </g>
+                          </svg>
+                        </div>
+                      </div>
                     </div>
-                  </div>
-                </div>
 
-                <div class="destaque-corpo">
-                  <div class="destaque-meta">
-                    <span><span class="num">01</span> / Estudo · open source</span>
-                    <span>Python</span>
-                  </div>
-                  <h3>Autograder</h3>
-                  <p>Plataforma de correção de atividades acadêmicas, desenvolvida e evoluída em comunidade.</p>
-                  <div class="destaque-pe">
-                    <div class="tags">
-                      <span class="tag">Python</span>
-                      <span class="tag">CI/CD</span>
-                      <span class="tag">Docker</span>
+                    <div class="destaque-corpo">
+                      <div class="destaque-meta">
+                        <span><span class="num">01</span> / Contribuição</span>
+                        <span>Python</span>
+                      </div>
+                      <h3>Autograder</h3>
+                      <p>Plataforma de correção de atividades acadêmicas, desenvolvida e evoluída em comunidade.</p>
+                      <div class="destaque-pe">
+                        <div class="tags">
+                          <span class="tag">Python</span>
+                          <span class="tag">CI/CD</span>
+                          <span class="tag">Docker</span>
+                        </div>
+                        <span class="ler">Ver detalhes <svg class="icone-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
+                      </div>
                     </div>
-                    <span class="ler">Ver detalhes <svg class="icone-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
-                  </div>
-                </div>
-              </a>
-            </article>
+                  </a>
+                </article>
 
-            <article class="destaque-card projeto" data-stack="Python" data-tipo="Desktop">
-              <a class="destaque-link" href="projetos/extrato-auto.html">
-                <div class="destaque-capa" aria-hidden="true">
-                  <div class="capa-janela">
-                    <div class="capa-arte">
-                      <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-                        <defs>
-                          <linearGradient id="ex-fundo" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0" stop-color="#071521" />
-                            <stop offset="1" stop-color="#0E2734" />
-                          </linearGradient>
-                        </defs>
-                        <rect width="640" height="400" fill="url(#ex-fundo)" />
-                        <g opacity=".28" stroke="#1D4252" stroke-width="1">
-                          <path d="M0 80H640M0 160H640M0 240H640M0 320H640M80 0V400M160 0V400M240 0V400M320 0V400M400 0V400M480 0V400M560 0V400" />
-                        </g>
-                        <circle cx="90" cy="350" r="190" fill="#2DD4BF" opacity=".1" />
+                <article class="destaque-card projeto" data-stack="Python" data-tipo="Desktop">
+                  <a class="destaque-link" href="projetos/extrato-auto.html">
+                    <div class="destaque-capa" aria-hidden="true">
+                      <div class="capa-janela">
+                        <div class="capa-arte">
+                          <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                              <linearGradient id="ex-fundo" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0" stop-color="#071521" />
+                                <stop offset="1" stop-color="#0E2734" />
+                              </linearGradient>
+                            </defs>
+                            <rect width="640" height="400" fill="url(#ex-fundo)" />
+                            <g opacity=".28" stroke="#1D4252" stroke-width="1">
+                              <path d="M0 80H640M0 160H640M0 240H640M0 320H640M80 0V400M160 0V400M240 0V400M320 0V400M400 0V400M480 0V400M560 0V400" />
+                            </g>
+                            <circle cx="90" cy="350" r="190" fill="#2DD4BF" opacity=".1" />
 
-                        <!-- janela do app -->
-                        <rect x="44" y="36" width="552" height="328" rx="16" fill="#0D1F2E" stroke="#22485A" />
-                        <path d="M44 74H596" stroke="#22485A" />
-                        <circle cx="64" cy="55" r="4.5" fill="#FF6B6B" />
-                        <circle cx="82" cy="55" r="4.5" fill="#F5C451" />
-                        <circle cx="100" cy="55" r="4.5" fill="#4ADE9B" />
-                        <text x="320" y="59" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#9ABBCB">Extrato Auto — conciliação bancária</text>
+                            <!-- janela do app -->
+                            <rect x="44" y="36" width="552" height="328" rx="16" fill="#0D1F2E" stroke="#22485A" />
+                            <path d="M44 74H596" stroke="#22485A" />
+                            <circle cx="64" cy="55" r="4.5" fill="#FF6B6B" />
+                            <circle cx="82" cy="55" r="4.5" fill="#F5C451" />
+                            <circle cx="100" cy="55" r="4.5" fill="#4ADE9B" />
+                            <text x="320" y="59" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#9ABBCB">Extrato Auto — conciliação bancária</text>
 
-                        <!-- abas de bancos -->
-                        <rect x="64" y="90" width="82" height="26" rx="8" fill="#2DD4BF" opacity=".16" stroke="#2DD4BF" stroke-opacity=".55" />
-                        <text x="105" y="107" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#8CEBDD">Itaú</text>
-                        <rect x="154" y="90" width="104" height="26" rx="8" fill="#10293B" stroke="#22485A" />
-                        <text x="206" y="107" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#9ABBCB">Bradesco</text>
-                        <rect x="266" y="90" width="132" height="26" rx="8" fill="#10293B" stroke="#22485A" />
-                        <text x="332" y="107" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#9ABBCB">Banco do Brasil</text>
+                            <!-- abas de bancos -->
+                            <rect x="64" y="90" width="82" height="26" rx="8" fill="#2DD4BF" opacity=".16" stroke="#2DD4BF" stroke-opacity=".55" />
+                            <text x="105" y="107" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#8CEBDD">Itaú</text>
+                            <rect x="154" y="90" width="104" height="26" rx="8" fill="#10293B" stroke="#22485A" />
+                            <text x="206" y="107" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#9ABBCB">Bradesco</text>
+                            <rect x="266" y="90" width="132" height="26" rx="8" fill="#10293B" stroke="#22485A" />
+                            <text x="332" y="107" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#9ABBCB">Banco do Brasil</text>
 
-                        <!-- cabeçalho da tabela -->
-                        <text x="66" y="143" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#6F93A6" letter-spacing="1">DATA</text>
-                        <text x="136" y="143" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#6F93A6" letter-spacing="1">LANÇAMENTO</text>
-                        <text x="588" y="143" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#6F93A6" letter-spacing="1">VALOR</text>
-                        <path d="M64 152H576" stroke="#22485A" />
+                            <!-- cabeçalho da tabela -->
+                            <text x="66" y="143" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#6F93A6" letter-spacing="1">DATA</text>
+                            <text x="136" y="143" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#6F93A6" letter-spacing="1">LANÇAMENTO</text>
+                            <text x="588" y="143" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#6F93A6" letter-spacing="1">VALOR</text>
+                            <path d="M64 152H576" stroke="#22485A" />
 
-                        <!-- linhas -->
-                        <text x="66" y="176" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#7E9FB2">03/02</text>
-                        <text x="136" y="176" font-family="IBM Plex Sans, Arial, sans-serif" font-size="12" fill="#E4F1F6">PIX recebido · cliente</text>
-                        <text x="588" y="176" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" fill="#4ADE9B">+ R$ 2.450,00</text>
-                        <path d="M64 190H576" stroke="#1A3A4B" />
+                            <!-- linhas -->
+                            <text x="66" y="176" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#7E9FB2">03/02</text>
+                            <text x="136" y="176" font-family="IBM Plex Sans, Arial, sans-serif" font-size="12" fill="#E4F1F6">PIX recebido · cliente</text>
+                            <text x="588" y="176" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" fill="#4ADE9B">+ R$ 2.450,00</text>
+                            <path d="M64 190H576" stroke="#1A3A4B" />
 
-                        <text x="66" y="214" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#7E9FB2">03/02</text>
-                        <text x="136" y="214" font-family="IBM Plex Sans, Arial, sans-serif" font-size="12" fill="#E4F1F6">Tarifa bancária</text>
-                        <text x="588" y="214" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" fill="#FF9A9A">− R$ 189,90</text>
-                        <path d="M64 228H576" stroke="#1A3A4B" />
+                            <text x="66" y="214" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#7E9FB2">03/02</text>
+                            <text x="136" y="214" font-family="IBM Plex Sans, Arial, sans-serif" font-size="12" fill="#E4F1F6">Tarifa bancária</text>
+                            <text x="588" y="214" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" fill="#FF9A9A">− R$ 189,90</text>
+                            <path d="M64 228H576" stroke="#1A3A4B" />
 
-                        <text x="66" y="252" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#7E9FB2">02/02</text>
-                        <text x="136" y="252" font-family="IBM Plex Sans, Arial, sans-serif" font-size="12" fill="#E4F1F6">Boleto · fornecedor</text>
-                        <text x="588" y="252" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" fill="#FF9A9A">− R$ 640,00</text>
-                        <path d="M64 266H576" stroke="#1A3A4B" />
+                            <text x="66" y="252" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#7E9FB2">02/02</text>
+                            <text x="136" y="252" font-family="IBM Plex Sans, Arial, sans-serif" font-size="12" fill="#E4F1F6">Boleto · fornecedor</text>
+                            <text x="588" y="252" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" fill="#FF9A9A">− R$ 640,00</text>
+                            <path d="M64 266H576" stroke="#1A3A4B" />
 
-                        <!-- texto inferior -->
-                        <path d="M66 312l4 4 7-8" fill="none" stroke="#2DD4BF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                        <text x="84" y="316" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#8CEBDD">4 bancos padronizados</text>
-                        <text x="84" y="332" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#6F93A6">mesmo layout, menos trabalho manual</text>
+                            <!-- texto inferior -->
+                            <path d="M66 312l4 4 7-8" fill="none" stroke="#2DD4BF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            <text x="84" y="316" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#8CEBDD">4 bancos padronizados</text>
+                            <text x="84" y="332" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#6F93A6">mesmo layout, menos trabalho manual</text>
 
-                        <!-- cartão flutuante -->
-                        <g class="capa-flutua">
-                          <rect x="392" y="286" width="192" height="70" rx="14" fill="#F2F8FB" />
-                          <rect x="410" y="304" width="30" height="34" rx="7" fill="#2F6BFF" />
-                          <text x="425" y="325" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" font-weight="500" fill="#fff">PDF</text>
-                          <path d="M449 321h14m-5-5 5 5-5 5" fill="none" stroke="#0D1F2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                          <rect x="472" y="304" width="30" height="34" rx="7" fill="#159A72" />
-                          <text x="487" y="325" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7" font-weight="500" fill="#fff">XLSX</text>
-                          <text x="512" y="317" font-family="IBM Plex Mono, monospace" font-size="8" fill="#0D1F2E">extrato</text>
-                          <text x="512" y="329" font-family="IBM Plex Mono, monospace" font-size="8" fill="#5B7A88">limpo</text>
-                        </g>
-                      </svg>
+                            <!-- cartão flutuante -->
+                            <g class="capa-flutua">
+                              <rect x="392" y="286" width="192" height="70" rx="14" fill="#F2F8FB" />
+                              <rect x="410" y="304" width="30" height="34" rx="7" fill="#2F6BFF" />
+                              <text x="425" y="325" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" font-weight="500" fill="#fff">PDF</text>
+                              <path d="M449 321h14m-5-5 5 5-5 5" fill="none" stroke="#0D1F2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                              <rect x="472" y="304" width="30" height="34" rx="7" fill="#159A72" />
+                              <text x="487" y="325" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7" font-weight="500" fill="#fff">XLSX</text>
+                              <text x="512" y="317" font-family="IBM Plex Mono, monospace" font-size="8" fill="#0D1F2E">extrato</text>
+                              <text x="512" y="329" font-family="IBM Plex Mono, monospace" font-size="8" fill="#5B7A88">limpo</text>
+                            </g>
+                          </svg>
+                        </div>
+                      </div>
                     </div>
-                  </div>
-                </div>
 
-                <div class="destaque-corpo">
-                  <div class="destaque-meta">
-                    <span><span class="num">02</span> / Pessoal · open source</span>
-                    <span>Python</span>
-                  </div>
-                  <h3>Extrato Auto</h3>
-                  <p>Aplicação desktop que converte e padroniza extratos bancários de diferentes bancos brasileiros.</p>
-                  <div class="destaque-pe">
-                    <div class="tags">
-                      <span class="tag">Python</span>
-                      <span class="tag">PySide6</span>
-                      <span class="tag">MySQL</span>
+                    <div class="destaque-corpo">
+                      <div class="destaque-meta">
+                        <span><span class="num">02</span> / Pessoal</span>
+                        <span>Python</span>
+                      </div>
+                      <h3>Extrato Auto</h3>
+                      <p>Aplicação desktop que converte e padroniza extratos bancários de diferentes bancos brasileiros.</p>
+                      <div class="destaque-pe">
+                        <div class="tags">
+                          <span class="tag">Python</span>
+                          <span class="tag">PySide6</span>
+                          <span class="tag">MySQL</span>
+                        </div>
+                        <span class="ler">Ver detalhes <svg class="icone-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
+                      </div>
                     </div>
-                    <span class="ler">Ver detalhes <svg class="icone-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
-                  </div>
-                </div>
-              </a>
-            </article>
+                  </a>
+                </article>
 
-            <article class="destaque-card projeto" data-stack="JavaScript|Python" data-tipo="Web">
-              <a class="destaque-link" href="projetos/martian-atlas.html">
-                <div class="destaque-capa" aria-hidden="true">
-                  <div class="capa-janela">
-                    <div class="capa-arte">
-                      <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-                        <defs>
-                          <linearGradient id="ma-fundo" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0" stop-color="#070B1C" />
-                            <stop offset="1" stop-color="#1B0E1B" />
-                          </linearGradient>
-                          <radialGradient id="ma-marte" cx="35%" cy="30%" r="80%">
-                            <stop offset="0" stop-color="#FFB27A" />
-                            <stop offset=".45" stop-color="#E0603A" />
-                            <stop offset="1" stop-color="#6E1B22" />
-                          </radialGradient>
-                          <clipPath id="ma-recorte">
-                            <circle cx="452" cy="204" r="124" />
-                          </clipPath>
-                        </defs>
-                        <rect width="640" height="400" fill="url(#ma-fundo)" />
-                        <g fill="#DCE4FF">
-                          <circle cx="76" cy="34" r="1.4" opacity=".7" />
-                          <circle cx="330" cy="34" r="1" opacity=".5" />
-                          <circle cx="378" cy="82" r="1.4" opacity=".6" />
-                          <circle cx="594" cy="56" r="1.2" opacity=".55" />
-                          <circle cx="560" cy="356" r="1.5" opacity=".65" />
-                          <circle cx="322" cy="338" r="1" opacity=".5" />
-                          <circle cx="606" cy="196" r="1.1" opacity=".5" />
-                          <circle cx="368" cy="164" r="1.2" opacity=".45" />
-                          <circle cx="300" cy="136" r="1" opacity=".4" />
-                        </g>
-
-                        <!-- planeta -->
-                        <ellipse cx="452" cy="204" rx="186" ry="68" transform="rotate(-18 452 204)" fill="none" stroke="#FF8A5B" stroke-opacity=".22" stroke-dasharray="4 7" />
-                        <circle cx="452" cy="204" r="124" fill="url(#ma-marte)" />
-                        <g clip-path="url(#ma-recorte)">
-                          <ellipse cx="420" cy="156" rx="30" ry="19" fill="#7A1F1F" opacity=".34" />
-                          <ellipse cx="498" cy="238" rx="38" ry="22" fill="#7A1F1F" opacity=".3" />
-                          <ellipse cx="398" cy="252" rx="20" ry="14" fill="#7A1F1F" opacity=".3" />
-                          <ellipse cx="510" cy="124" rx="18" ry="12" fill="#7A1F1F" opacity=".25" />
-                          <ellipse cx="544" cy="186" rx="14" ry="20" fill="#7A1F1F" opacity=".26" />
-                          <ellipse cx="452" cy="300" rx="46" ry="20" fill="#7A1F1F" opacity=".34" />
-                          <path d="M340 180c36-58 132-88 212-52" fill="none" stroke="#FFD2B0" stroke-opacity=".38" stroke-width="5" stroke-linecap="round" />
-                          <path d="M418 146c10 12 28 16 44 8" fill="none" stroke="#FFD2B0" stroke-opacity=".32" stroke-width="2.5" stroke-linecap="round" />
-                        </g>
-                        <circle cx="452" cy="204" r="124" fill="none" stroke="#FFD2B0" stroke-opacity=".2" />
-
-                        <!-- painel de mapa -->
-                        <rect x="40" y="42" width="240" height="316" rx="16" fill="#0D142B" fill-opacity=".94" stroke="#2A3358" />
-                        <text x="58" y="66" font-family="IBM Plex Mono, monospace" font-size="9" fill="#8E9AC4" letter-spacing="1.3">MARTIAN ATLAS</text>
-                        <text x="58" y="92" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="700" font-size="23" fill="#F4F1FF">Cratera Jezero</text>
-                        <text x="58" y="110" font-family="IBM Plex Mono, monospace" font-size="9" fill="#8E9AC4">18.38° N · 77.58° E</text>
-
-                        <rect x="58" y="126" width="204" height="146" rx="10" fill="#121B38" stroke="#2A3358" />
-                        <g opacity=".35" stroke="#3A4675" stroke-width="1">
-                          <path d="M90 126v146M126 126v146M162 126v146M198 126v146M234 126v146M58 153h204M58 180h204M58 207h204M58 234h204" />
-                        </g>
-                        <g fill="none" stroke="#FF8A5B" stroke-opacity=".5" stroke-width="1.5">
-                          <ellipse cx="184" cy="182" rx="50" ry="34" transform="rotate(-14 184 182)" />
-                          <ellipse cx="184" cy="182" rx="31" ry="20" transform="rotate(-14 184 182)" stroke-dasharray="3 4" />
-                          <ellipse cx="102" cy="230" rx="20" ry="13" transform="rotate(-10 102 230)" />
-                        </g>
-                        <path d="M76 248c28-24 50-20 74-42 22-20 46-36 86-38" fill="none" stroke="#58D7FF" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="2 6" />
-                        <circle cx="184" cy="182" r="14" fill="#FF8A5B" opacity=".2" />
-                        <circle cx="184" cy="182" r="5" fill="#FF8A5B" />
-                        <circle cx="184" cy="182" r="1.8" fill="#FFF1E6" />
-                        <circle cx="102" cy="230" r="3.5" fill="#58D7FF" />
-
-                        <rect x="58" y="284" width="96" height="54" rx="10" fill="#111A34" stroke="#2A3358" />
-                        <text x="72" y="304" font-family="IBM Plex Mono, monospace" font-size="8" fill="#8E9AC4" letter-spacing="1">ELEVAÇÃO</text>
-                        <rect x="72" y="314" width="54" height="6" rx="3" fill="#243157" />
-                        <rect x="72" y="314" width="34" height="6" rx="3" fill="#58D7FF" />
-                        <text x="72" y="331" font-family="IBM Plex Mono, monospace" font-size="8" fill="#B8C2E6">-2.600 m</text>
-
-                        <rect x="166" y="284" width="96" height="54" rx="10" fill="#111A34" stroke="#2A3358" />
-                        <text x="180" y="304" font-family="IBM Plex Mono, monospace" font-size="8" fill="#8E9AC4" letter-spacing="1">ROTA</text>
-                        <rect x="180" y="314" width="54" height="6" rx="3" fill="#243157" />
-                        <rect x="180" y="314" width="42" height="6" rx="3" fill="#FF8A5B" />
-                        <text x="180" y="331" font-family="IBM Plex Mono, monospace" font-size="8" fill="#B8C2E6">4 setores</text>
-
-                        <!-- etiqueta flutuante -->
-                        <g class="capa-flutua">
-                          <rect x="388" y="62" width="176" height="36" rx="11" fill="#1B1021" fill-opacity=".92" stroke="#FF8A5B" stroke-opacity=".45" />
-                          <circle cx="406" cy="80" r="4" fill="#FF8A5B" />
-                          <text x="418" y="84" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#FFD2B0">Mars 2020 · Jezero</text>
-                        </g>
-                      </svg>
+                <article class="destaque-card projeto" data-stack="JavaScript|Python" data-tipo="Web">
+                  <a class="destaque-link" href="projetos/martian-atlas.html">
+                    <div class="destaque-capa" aria-hidden="true">
+                      <div class="capa-janela">
+                        <div class="capa-arte">
+                          <img src="assets/prints/martian-atlas.webp" alt="" width="1440" height="900" loading="lazy" decoding="async">
+                        </div>
+                      </div>
                     </div>
-                  </div>
-                </div>
 
-                <div class="destaque-corpo">
-                  <div class="destaque-meta">
-                    <span><span class="num">03</span> / Hackathon · open source</span>
-                    <span>JavaScript</span>
-                  </div>
-                  <h3>Martian Atlas</h3>
-                  <p>Sistema web de navegação e cartografia da cratera Jezero, local de pouso da missão Mars 2020.</p>
-                  <div class="destaque-pe">
-                    <div class="tags">
-                      <span class="tag">JavaScript</span>
-                      <span class="tag">HTML5 Canvas</span>
-                      <span class="tag">Python</span>
+                    <div class="destaque-corpo">
+                      <div class="destaque-meta">
+                        <span><span class="num">03</span> / Hackathon</span>
+                        <span>JavaScript</span>
+                      </div>
+                      <h3>Martian Atlas</h3>
+                      <p>Sistema web de navegação e cartografia da cratera Jezero, local de pouso da missão Mars 2020.</p>
+                      <div class="destaque-pe">
+                        <div class="tags">
+                          <span class="tag">JavaScript</span>
+                          <span class="tag">HTML5 Canvas</span>
+                          <span class="tag">Python</span>
+                        </div>
+                        <span class="ler">Ver detalhes <svg class="icone-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
+                      </div>
                     </div>
-                    <span class="ler">Ver detalhes <svg class="icone-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
-                  </div>
-                </div>
-              </a>
-            </article>
+                  </a>
+                </article>
 
-            <article class="destaque-card projeto" data-stack="Vue.js" data-tipo="Web">
-              <a class="destaque-link" href="projetos/consultoria-1to1.html">
-                <div class="destaque-capa" aria-hidden="true">
-                  <div class="capa-janela">
-                    <div class="capa-arte">
-                      <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-                        <defs>
-                          <linearGradient id="c1-fundo" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0" stop-color="#100B26" />
-                            <stop offset="1" stop-color="#1A1442" />
-                          </linearGradient>
-                          <linearGradient id="c1-barra" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0" stop-color="#A78BFA" />
-                            <stop offset="1" stop-color="#6C5CE7" />
-                          </linearGradient>
-                        </defs>
-                        <rect width="640" height="400" fill="url(#c1-fundo)" />
-                        <g opacity=".25" stroke="#2A2458" stroke-width="1">
-                          <path d="M0 80H640M0 160H640M0 240H640M0 320H640M80 0V400M160 0V400M240 0V400M320 0V400M400 0V400M480 0V400M560 0V400" />
-                        </g>
-                        <circle cx="560" cy="50" r="200" fill="#A78BFA" opacity=".12" />
-
-                        <!-- cabeçalho -->
-                        <text x="44" y="46" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#9A96C9" letter-spacing="1.3">PAINEL 1TO1</text>
-                        <text x="44" y="74" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="700" font-size="24" fill="#F5F2FF">Visão geral</text>
-                        <circle cx="578" cy="56" r="18" fill="#A78BFA" />
-                        <circle cx="578" cy="51" r="6" fill="#F5F2FF" opacity=".9" />
-                        <path d="M566 68c2-6 7-9 12-9s10 3 12 9" fill="#F5F2FF" opacity=".9" />
-
-                        <!-- KPIs -->
-                        <rect x="44" y="96" width="170" height="62" rx="12" fill="#18133C" stroke="#322C66" />
-                        <text x="58" y="115" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#9A96C9" letter-spacing="1">SESSÕES</text>
-                        <text x="58" y="143" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="700" font-size="23" fill="#F5F2FF">48</text>
-                        <text x="200" y="143" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#6EE7B7">+12%</text>
-
-                        <rect x="226" y="96" width="170" height="62" rx="12" fill="#18133C" stroke="#322C66" />
-                        <text x="240" y="115" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#9A96C9" letter-spacing="1">RECEITA</text>
-                        <text x="240" y="143" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="700" font-size="23" fill="#F5F2FF">R$ 12,4k</text>
-
-                        <rect x="408" y="96" width="170" height="62" rx="12" fill="#18133C" stroke="#322C66" />
-                        <text x="422" y="115" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#9A96C9" letter-spacing="1">RETENÇÃO</text>
-                        <text x="422" y="143" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="700" font-size="23" fill="#F5F2FF">86%</text>
-                        <circle cx="548" cy="128" r="13" fill="none" stroke="#2A2458" stroke-width="4" />
-                        <circle cx="548" cy="128" r="13" fill="none" stroke="#6EE7B7" stroke-width="4" stroke-dasharray="70 12" stroke-linecap="round" transform="rotate(-90 548 128)" />
-
-                        <!-- gráfico de barras -->
-                        <rect x="44" y="174" width="348" height="184" rx="14" fill="#151033" stroke="#322C66" />
-                        <text x="60" y="196" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#B7B0DE" letter-spacing="1">EVOLUÇÃO MENSAL</text>
-                        <g opacity=".45" stroke="#2A2458" stroke-width="1">
-                          <path d="M60 232H376M60 264H376M60 296H376M60 328H376" />
-                        </g>
-                        <g>
-                          <rect x="64" y="294" width="18" height="34" rx="5" fill="#6C5CE7" opacity=".6" />
-                          <rect x="95" y="278" width="18" height="50" rx="5" fill="#6C5CE7" opacity=".6" />
-                          <rect x="126" y="284" width="18" height="44" rx="5" fill="#6C5CE7" opacity=".6" />
-                          <rect x="157" y="264" width="18" height="64" rx="5" fill="#6C5CE7" opacity=".65" />
-                          <rect x="188" y="254" width="18" height="74" rx="5" fill="#A78BFA" opacity=".8" />
-                          <rect x="219" y="260" width="18" height="68" rx="5" fill="#A78BFA" opacity=".8" />
-                          <rect x="250" y="238" width="18" height="90" rx="5" fill="#A78BFA" />
-                          <rect x="281" y="222" width="18" height="106" rx="5" fill="#67E8F9" />
-                          <rect x="312" y="244" width="18" height="84" rx="5" fill="#67E8F9" opacity=".45" />
-                        </g>
-                        <path d="M73 286l31-14 31 4 31-18 31-8 31 4 31-16 31-14 31 12" fill="none" stroke="#F9A8D4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-                        <circle cx="290" cy="222" r="4.5" fill="#F9A8D4" />
-                        <circle cx="290" cy="222" r="9" fill="#F9A8D4" opacity=".22" />
-
-                        <!-- card de distribuição -->
-                        <rect x="406" y="174" width="190" height="184" rx="14" fill="#151033" stroke="#322C66" />
-                        <text x="422" y="196" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#B7B0DE" letter-spacing="1">DISTRIBUIÇÃO</text>
-                        <circle cx="501" cy="262" r="42" fill="none" stroke="#2A2458" stroke-width="13" />
-                        <circle cx="501" cy="262" r="42" fill="none" stroke="#67E8F9" stroke-width="13" stroke-dasharray="198 264" stroke-linecap="round" transform="rotate(-90 501 262)" />
-                        <circle cx="501" cy="262" r="42" fill="none" stroke="#A78BFA" stroke-width="13" stroke-dasharray="46 264" stroke-dashoffset="-204" stroke-linecap="round" transform="rotate(-90 501 262)" />
-                        <text x="501" y="260" text-anchor="middle" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="700" font-size="22" fill="#F5F2FF">86%</text>
-                        <text x="501" y="276" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.5" fill="#9A96C9">RETENÇÃO</text>
-                        <circle cx="438" cy="334" r="4" fill="#67E8F9" />
-                        <rect x="448" y="330" width="44" height="7" rx="3.5" fill="#3A336E" />
-                        <circle cx="528" cy="334" r="4" fill="#A78BFA" />
-                        <rect x="538" y="330" width="34" height="7" rx="3.5" fill="#3A336E" />
-                      </svg>
+                <article class="destaque-card projeto" data-stack="Vue.js" data-tipo="Web">
+                  <a class="destaque-link" href="projetos/consultoria-1to1.html">
+                    <div class="destaque-capa" aria-hidden="true">
+                      <div class="capa-janela">
+                        <div class="capa-arte">
+                          <img src="assets/prints/consultoria-1to1.webp" alt="" width="1440" height="900" loading="lazy" decoding="async">
+                        </div>
+                      </div>
                     </div>
-                  </div>
-                </div>
 
-                <div class="destaque-corpo">
-                  <div class="destaque-meta">
-                    <span><span class="num">04</span> / Web</span>
-                    <span>Vue.js</span>
-                  </div>
-                  <h3>Consultoria 1to1</h3>
-                  <p>Aplicação web de gestão e análise de dados para consultoria individual.</p>
-                  <div class="destaque-pe">
-                    <div class="tags">
-                      <span class="tag">Vue.js</span>
-                      <span class="tag">Supabase</span>
-                      <span class="tag">Firebase</span>
+                    <div class="destaque-corpo">
+                      <div class="destaque-meta">
+                        <span><span class="num">04</span> / Web</span>
+                        <span>Vue.js</span>
+                      </div>
+                      <h3>Consultoria 1to1</h3>
+                      <p>Aplicação web de gestão e análise de dados para consultoria individual.</p>
+                      <div class="destaque-pe">
+                        <div class="tags">
+                          <span class="tag">Vue.js</span>
+                          <span class="tag">Supabase</span>
+                          <span class="tag">Firebase</span>
+                        </div>
+                        <span class="ler">Ver detalhes <svg class="icone-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
+                      </div>
                     </div>
-                    <span class="ler">Ver detalhes <svg class="icone-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
-                  </div>
-                </div>
-              </a>
-            </article>
+                  </a>
+                </article>
 
-            <article class="post projeto" data-stack="Astro|React|TypeScript" data-tipo="Web" hidden>
-              <a class="post-link" href="projetos/practical-line-web.html">
-                <span class="post-num" aria-hidden="true">05</span>
-                <div class="post-corpo">
-                  <div class="post-meta"><span>Web · open source</span><span>Astro + React</span></div>
-                  <h3>Practical Line WEB</h3>
-                  <p>Site com os roteiros de exercícios do curso de desenvolvimento web do Projeto Beira Linha.</p>
-                  <div class="post-foot">
-                    <div class="tags"><span class="tag">Astro</span><span class="tag">React</span><span class="tag">TypeScript</span></div>
-                    <span class="ler">Ver detalhes <svg class="icone-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
-                  </div>
-                </div>
-              </a>
-            </article>
+                <article class="destaque-card projeto" data-stack="Astro|React|TypeScript" data-tipo="Web" hidden>
+                  <a class="destaque-link" href="projetos/practical-line-web.html">
+                    <div class="destaque-capa" aria-hidden="true">
+                      <div class="capa-janela">
+                        <div class="capa-arte">
+                          <img src="assets/prints/practical-line-web.webp" alt="" width="1440" height="900" loading="lazy" decoding="async">
+                        </div>
+                      </div>
+                    </div>
 
-            <article class="post projeto" data-stack="Python" data-tipo="Desktop" hidden>
-              <a class="post-link" href="projetos/controle-de-estoque.html">
-                <span class="post-num" aria-hidden="true">06</span>
-                <div class="post-corpo">
-                  <div class="post-meta"><span>Pessoal · open source</span><span>Python</span></div>
-                  <h3>Controle de Estoque</h3>
-                  <p>Sistema desktop de controle de estoque com sincronização em nuvem e relatórios em Excel.</p>
-                  <div class="post-foot">
-                    <div class="tags"><span class="tag">Python</span><span class="tag">PySide6</span><span class="tag">Firebase</span></div>
-                    <span class="ler">Ver detalhes <svg class="icone-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
-                  </div>
-                </div>
-              </a>
-            </article>
+                    <div class="destaque-corpo">
+                      <div class="destaque-meta">
+                        <span><span class="num">05</span> / Web</span>
+                        <span>Astro + React</span>
+                      </div>
+                      <h3>Practical Line WEB</h3>
+                      <p>Site com os roteiros de exercícios do curso de desenvolvimento web do Projeto Beira Linha.</p>
+                      <div class="destaque-pe">
+                        <div class="tags">
+                          <span class="tag">Astro</span>
+                          <span class="tag">React</span>
+                          <span class="tag">TypeScript</span>
+                        </div>
+                        <span class="ler">Ver detalhes <svg class="icone-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
+                      </div>
+                    </div>
+                  </a>
+                </article>
 
-            <article class="post projeto" data-stack="Python" data-tipo="Automação" hidden>
-              <a class="post-link" href="projetos/transit-etl-bi.html">
-                <span class="post-num" aria-hidden="true">07</span>
-                <div class="post-corpo">
-                  <div class="post-meta"><span>Automação · open source</span><span>Python</span></div>
-                  <h3>Transit ETL BI</h3>
-                  <p>Pipeline ETL de acidentes de trânsito para PostgreSQL normalizado, com Docker.</p>
-                  <div class="post-foot">
-                    <div class="tags"><span class="tag">Python</span><span class="tag">PostgreSQL</span><span class="tag">Docker</span></div>
-                    <span class="ler">Ver detalhes <svg class="icone-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
-                  </div>
-                </div>
-              </a>
-            </article>
+                <article class="destaque-card projeto" data-stack="React|JavaScript" data-tipo="Web" hidden>
+                  <a class="destaque-link" href="projetos/estoque-delta-web.html">
+                    <div class="destaque-capa" aria-hidden="true">
+                      <div class="capa-janela">
+                        <div class="capa-arte">
+                          <img src="assets/prints/estoque-delta-web.webp" alt="" width="1440" height="900" loading="lazy" decoding="async">
+                        </div>
+                      </div>
+                    </div>
 
-            <article class="post projeto" data-stack="Python" data-tipo="Automação" hidden>
-              <a class="post-link" href="projetos/tesouro-alert.html">
-                <span class="post-num" aria-hidden="true">08</span>
-                <div class="post-corpo">
-                  <div class="post-meta"><span>Automação · open source</span><span>Python</span></div>
-                  <h3>Tesouro Alert</h3>
-                  <p>Monitoramento de títulos do Tesouro Direto com alertas personalizados por e-mail.</p>
-                  <div class="post-foot">
-                    <div class="tags"><span class="tag">Python</span><span class="tag">Selenium</span><span class="tag">SQLite</span></div>
-                    <span class="ler">Ver detalhes <svg class="icone-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
-                  </div>
-                </div>
-              </a>
-            </article>
+                    <div class="destaque-corpo">
+                      <div class="destaque-meta">
+                        <span><span class="num">18</span> / Web</span>
+                        <span>React</span>
+                      </div>
+                      <h3>Estoque Delta WEB</h3>
+                      <p>Aplicação web de estoque desenvolvida em React.</p>
+                      <div class="destaque-pe">
+                        <div class="tags">
+                          <span class="tag">React</span>
+                          <span class="tag">JavaScript</span>
+                        </div>
+                        <span class="ler">Ver detalhes <svg class="icone-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
+                      </div>
+                    </div>
+                  </a>
+                </article>
 
-            <article class="post projeto" data-stack="C" data-tipo="Estudo" hidden>
-              <a class="post-link" href="projetos/ti-cript-quantum.html">
-                <span class="post-num" aria-hidden="true">09</span>
-                <div class="post-corpo">
-                  <div class="post-meta"><span>Estudo · open source</span><span>C</span></div>
-                  <h3>TI Cript Quantum</h3>
-                  <p>Benchmarks de criptografia pós-quântica (liboqs) e clássica (OpenSSL), escritos em C11.</p>
-                  <div class="post-foot">
-                    <div class="tags"><span class="tag">C11</span><span class="tag">liboqs</span><span class="tag">OpenSSL</span></div>
-                    <span class="ler">Ver detalhes <svg class="icone-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
-                  </div>
-                </div>
-              </a>
-            </article>
+                <article class="destaque-card projeto" data-stack="JavaScript|C#" data-tipo="Web" hidden>
+                  <a class="destaque-link" href="projetos/advinhador-numerico.html">
+                    <div class="destaque-capa" aria-hidden="true">
+                      <div class="capa-janela">
+                        <div class="capa-arte">
+                          <img src="assets/prints/advinhador-numerico.webp" alt="" width="1440" height="900" loading="lazy" decoding="async">
+                        </div>
+                      </div>
+                    </div>
 
-            <article class="post projeto" data-stack="Python" data-tipo="Desktop|Automação" hidden>
-              <a class="post-link" href="projetos/conferencia-auto.html">
-                <span class="post-num" aria-hidden="true">10</span>
-                <div class="post-corpo">
-                  <div class="post-meta"><span>Automação · open source</span><span>Python</span></div>
-                  <h3>Conferência Auto</h3>
-                  <p>Conferência automática de obrigações acessórias fiscais com relatórios em Excel.</p>
-                  <div class="post-foot">
-                    <div class="tags"><span class="tag">Python</span><span class="tag">Tkinter</span><span class="tag">Excel</span></div>
-                    <span class="ler">Ver detalhes <svg class="icone-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
-                  </div>
-                </div>
-              </a>
-            </article>
+                    <div class="destaque-corpo">
+                      <div class="destaque-meta">
+                        <span><span class="num">22</span> / Web</span>
+                        <span>JavaScript + C#</span>
+                      </div>
+                      <h3>Advinhador Numérico</h3>
+                      <p>Aplicação web que desafia o usuário a adivinhar um número aleatório.</p>
+                      <div class="destaque-pe">
+                        <div class="tags">
+                          <span class="tag">JavaScript</span>
+                          <span class="tag">C#</span>
+                          <span class="tag">.NET 8</span>
+                        </div>
+                        <span class="ler">Ver detalhes <svg class="icone-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
+                      </div>
+                    </div>
+                  </a>
+                </article>
+            </div>
 
-            <article class="post projeto" data-stack="Python" data-tipo="Desktop|Automação" hidden>
-              <a class="post-link" href="projetos/pendencias-contabeis.html">
-                <span class="post-num" aria-hidden="true">11</span>
-                <div class="post-corpo">
-                  <div class="post-meta"><span>Automação · open source</span><span>Python</span></div>
-                  <h3>Pendências Contábeis</h3>
-                  <p>Gestão e envio por e-mail de pendências contábeis de empresas.</p>
-                  <div class="post-foot">
-                    <div class="tags"><span class="tag">Python</span><span class="tag">PySide6</span><span class="tag">MySQL</span></div>
-                    <span class="ler">Ver detalhes <svg class="icone-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
-                  </div>
-                </div>
-              </a>
-            </article>
+            <div class="feed-lista">
+                <article class="post projeto" data-stack="Python" data-tipo="Desktop" hidden>
+                  <a class="post-link" href="projetos/controle-de-estoque.html">
+                    <span class="post-num" aria-hidden="true">06</span>
+                    <div class="post-corpo">
+                      <div class="post-meta"><span>Pessoal</span><span>Python</span></div>
+                      <h3>Controle de Estoque</h3>
+                      <p>Sistema desktop de controle de estoque com sincronização em nuvem e relatórios em Excel.</p>
+                      <div class="post-foot">
+                        <div class="tags"><span class="tag">Python</span><span class="tag">PySide6</span><span class="tag">Firebase</span></div>
+                        <span class="ler">Ver detalhes <svg class="icone-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
+                      </div>
+                    </div>
+                  </a>
+                </article>
 
-            <article class="post projeto" data-stack="Python" data-tipo="Desktop|Automação" hidden>
-              <a class="post-link" href="projetos/email-debt.html">
-                <span class="post-num" aria-hidden="true">12</span>
-                <div class="post-corpo">
-                  <div class="post-meta"><span>Automação · open source</span><span>Python</span></div>
-                  <h3>Email Debt</h3>
-                  <p>Cobrança de honorários em aberto com leitura de PDF e envio em massa.</p>
-                  <div class="post-foot">
-                    <div class="tags"><span class="tag">Python</span><span class="tag">PySide6</span><span class="tag">Selenium</span></div>
-                    <span class="ler">Ver detalhes <svg class="icone-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
-                  </div>
-                </div>
-              </a>
-            </article>
+                <article class="post projeto" data-stack="Python" data-tipo="Automação" hidden>
+                  <a class="post-link" href="projetos/tesouro-alert.html">
+                    <span class="post-num" aria-hidden="true">07</span>
+                    <div class="post-corpo">
+                      <div class="post-meta"><span>Automação</span><span>Python</span></div>
+                      <h3>Tesouro Alert</h3>
+                      <p>Monitoramento de títulos do Tesouro Direto com alertas personalizados por e-mail.</p>
+                      <div class="post-foot">
+                        <div class="tags"><span class="tag">Python</span><span class="tag">Selenium</span><span class="tag">SQLite</span></div>
+                        <span class="ler">Ver detalhes <svg class="icone-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
+                      </div>
+                    </div>
+                  </a>
+                </article>
 
-            <article class="post projeto" data-stack="Python" data-tipo="Desktop|Automação" hidden>
-              <a class="post-link" href="projetos/consultor-acessorias.html">
-                <span class="post-num" aria-hidden="true">13</span>
-                <div class="post-corpo">
-                  <div class="post-meta"><span>Automação · open source</span><span>Python</span></div>
-                  <h3>Consultor Acessorias</h3>
-                  <p>Consulta e extração de obrigações de empresas com geração de relatórios.</p>
-                  <div class="post-foot">
-                    <div class="tags"><span class="tag">Python</span><span class="tag">PySide6</span><span class="tag">Selenium</span></div>
-                    <span class="ler">Ver detalhes <svg class="icone-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
-                  </div>
-                </div>
-              </a>
-            </article>
+                <article class="post projeto" data-stack="C" data-tipo="Estudo" hidden>
+                  <a class="post-link" href="projetos/ti-cript-quantum.html">
+                    <span class="post-num" aria-hidden="true">08</span>
+                    <div class="post-corpo">
+                      <div class="post-meta"><span>Estudo</span><span>C</span></div>
+                      <h3>TI Cript Quantum</h3>
+                      <p>Benchmarks de criptografia pós-quântica (liboqs) e clássica (OpenSSL), escritos em C11.</p>
+                      <div class="post-foot">
+                        <div class="tags"><span class="tag">C11</span><span class="tag">liboqs</span><span class="tag">OpenSSL</span></div>
+                        <span class="ler">Ver detalhes <svg class="icone-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
+                      </div>
+                    </div>
+                  </a>
+                </article>
 
-            <article class="post projeto" data-stack="Python" data-tipo="Desktop|Automação" hidden>
-              <a class="post-link" href="projetos/acompanha-process.html">
-                <span class="post-num" aria-hidden="true">14</span>
-                <div class="post-corpo">
-                  <div class="post-meta"><span>Automação · open source</span><span>Python</span></div>
-                  <h3>Acompanha Process</h3>
-                  <p>Consulta de processos judiciais em tribunais brasileiros a partir de uma planilha Excel.</p>
-                  <div class="post-foot">
-                    <div class="tags"><span class="tag">Python</span><span class="tag">PySide6</span><span class="tag">Selenium</span></div>
-                    <span class="ler">Ver detalhes <svg class="icone-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
-                  </div>
-                </div>
-              </a>
-            </article>
+                <article class="post projeto" data-stack="Python" data-tipo="Desktop" hidden>
+                  <a class="post-link" href="projetos/conferencia-auto.html">
+                    <span class="post-num" aria-hidden="true">09</span>
+                    <div class="post-corpo">
+                      <div class="post-meta"><span>Desktop</span><span>Python</span></div>
+                      <h3>Conferência Auto</h3>
+                      <p>Conferência automática de obrigações acessórias fiscais com relatórios em Excel.</p>
+                      <div class="post-foot">
+                        <div class="tags"><span class="tag">Python</span><span class="tag">Tkinter</span><span class="tag">Excel</span></div>
+                        <span class="ler">Ver detalhes <svg class="icone-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
+                      </div>
+                    </div>
+                  </a>
+                </article>
 
-            <article class="post projeto" data-stack="Python" data-tipo="Desktop|Automação" hidden>
-              <a class="post-link" href="projetos/downloader-dctf.html">
-                <span class="post-num" aria-hidden="true">15</span>
-                <div class="post-corpo">
-                  <div class="post-meta"><span>Automação · open source</span><span>Python</span></div>
-                  <h3>Downloader DCTF</h3>
-                  <p>Download em massa de arquivos DCTF WEB no portal ECAC.</p>
-                  <div class="post-foot">
-                    <div class="tags"><span class="tag">Python</span><span class="tag">PySide6</span><span class="tag">Selenium</span></div>
-                    <span class="ler">Ver detalhes <svg class="icone-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
-                  </div>
-                </div>
-              </a>
-            </article>
+                <article class="post projeto" data-stack="Python" data-tipo="Desktop" hidden>
+                  <a class="post-link" href="projetos/pendencias-contabeis.html">
+                    <span class="post-num" aria-hidden="true">10</span>
+                    <div class="post-corpo">
+                      <div class="post-meta"><span>Desktop</span><span>Python</span></div>
+                      <h3>Pendências Contábeis</h3>
+                      <p>Gestão e envio por e-mail de pendências contábeis de empresas.</p>
+                      <div class="post-foot">
+                        <div class="tags"><span class="tag">Python</span><span class="tag">PySide6</span><span class="tag">MySQL</span></div>
+                        <span class="ler">Ver detalhes <svg class="icone-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
+                      </div>
+                    </div>
+                  </a>
+                </article>
 
-            <article class="post projeto" data-stack="Python" data-tipo="Desktop|Automação" hidden>
-              <a class="post-link" href="projetos/cps-auto.html">
-                <span class="post-num" aria-hidden="true">16</span>
-                <div class="post-corpo">
-                  <div class="post-meta"><span>Automação · open source</span><span>Python</span></div>
-                  <h3>CPS Auto</h3>
-                  <p>Geração automatizada de contratos de prestação de serviços contábeis.</p>
-                  <div class="post-foot">
-                    <div class="tags"><span class="tag">Python</span><span class="tag">PySide6</span><span class="tag">docxtpl</span></div>
-                    <span class="ler">Ver detalhes <svg class="icone-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
-                  </div>
-                </div>
-              </a>
-            </article>
+                <article class="post projeto" data-stack="Python" data-tipo="Desktop" hidden>
+                  <a class="post-link" href="projetos/email-debt.html">
+                    <span class="post-num" aria-hidden="true">11</span>
+                    <div class="post-corpo">
+                      <div class="post-meta"><span>Desktop</span><span>Python</span></div>
+                      <h3>Email Debt</h3>
+                      <p>Cobrança de honorários em aberto com leitura de PDF e envio em massa.</p>
+                      <div class="post-foot">
+                        <div class="tags"><span class="tag">Python</span><span class="tag">PySide6</span><span class="tag">Selenium</span></div>
+                        <span class="ler">Ver detalhes <svg class="icone-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
+                      </div>
+                    </div>
+                  </a>
+                </article>
 
-            <article class="post projeto" data-stack="Python" data-tipo="Automação" hidden>
-              <a class="post-link" href="projetos/relatorio-sender.html">
-                <span class="post-num" aria-hidden="true">17</span>
-                <div class="post-corpo">
-                  <div class="post-meta"><span>Automação · open source</span><span>Python</span></div>
-                  <h3>Relatório Sender</h3>
-                  <p>Gestão de projetos com envio automático de relatórios por e-mail.</p>
-                  <div class="post-foot">
-                    <div class="tags"><span class="tag">Python</span><span class="tag">JSON</span><span class="tag">SMTP</span></div>
-                    <span class="ler">Ver detalhes <svg class="icone-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
-                  </div>
-                </div>
-              </a>
-            </article>
+                <article class="post projeto" data-stack="Python" data-tipo="Desktop" hidden>
+                  <a class="post-link" href="projetos/consultor-acessorias.html">
+                    <span class="post-num" aria-hidden="true">12</span>
+                    <div class="post-corpo">
+                      <div class="post-meta"><span>Desktop</span><span>Python</span></div>
+                      <h3>Consultor Acessorias</h3>
+                      <p>Consulta e extração de obrigações de empresas com geração de relatórios.</p>
+                      <div class="post-foot">
+                        <div class="tags"><span class="tag">Python</span><span class="tag">PySide6</span><span class="tag">Selenium</span></div>
+                        <span class="ler">Ver detalhes <svg class="icone-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
+                      </div>
+                    </div>
+                  </a>
+                </article>
 
-            <article class="post projeto" data-stack="Python" data-tipo="Desktop|Automação" hidden>
-              <a class="post-link" href="projetos/assinatura-auto.html">
-                <span class="post-num" aria-hidden="true">18</span>
-                <div class="post-corpo">
-                  <div class="post-meta"><span>Automação · open source</span><span>Python</span></div>
-                  <h3>Assinatura Auto</h3>
-                  <p>Geração automática de assinaturas personalizadas em documentos Word.</p>
-                  <div class="post-foot">
-                    <div class="tags"><span class="tag">Python</span><span class="tag">PySide6</span><span class="tag">docxtpl</span></div>
-                    <span class="ler">Ver detalhes <svg class="icone-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
-                  </div>
-                </div>
-              </a>
-            </article>
+                <article class="post projeto" data-stack="Python" data-tipo="Desktop" hidden>
+                  <a class="post-link" href="projetos/acompanha-process.html">
+                    <span class="post-num" aria-hidden="true">13</span>
+                    <div class="post-corpo">
+                      <div class="post-meta"><span>Desktop</span><span>Python</span></div>
+                      <h3>Acompanha Process</h3>
+                      <p>Consulta de processos judiciais em tribunais brasileiros a partir de uma planilha Excel.</p>
+                      <div class="post-foot">
+                        <div class="tags"><span class="tag">Python</span><span class="tag">PySide6</span><span class="tag">Selenium</span></div>
+                        <span class="ler">Ver detalhes <svg class="icone-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
+                      </div>
+                    </div>
+                  </a>
+                </article>
 
-            <article class="post projeto" data-stack="React|JavaScript" data-tipo="Web" hidden>
-              <a class="post-link" href="projetos/estoque-delta-web.html">
-                <span class="post-num" aria-hidden="true">19</span>
-                <div class="post-corpo">
-                  <div class="post-meta"><span>Web · open source</span><span>React</span></div>
-                  <h3>Estoque Delta WEB</h3>
-                  <p>Aplicação web de estoque desenvolvida em React.</p>
-                  <div class="post-foot">
-                    <div class="tags"><span class="tag">React</span><span class="tag">JavaScript</span></div>
-                    <span class="ler">Ver detalhes <svg class="icone-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
-                  </div>
-                </div>
-              </a>
-            </article>
+                <article class="post projeto" data-stack="Python" data-tipo="Desktop" hidden>
+                  <a class="post-link" href="projetos/downloader-dctf.html">
+                    <span class="post-num" aria-hidden="true">14</span>
+                    <div class="post-corpo">
+                      <div class="post-meta"><span>Desktop</span><span>Python</span></div>
+                      <h3>Downloader DCTF</h3>
+                      <p>Download em massa de arquivos DCTF WEB no portal ECAC.</p>
+                      <div class="post-foot">
+                        <div class="tags"><span class="tag">Python</span><span class="tag">PySide6</span><span class="tag">Selenium</span></div>
+                        <span class="ler">Ver detalhes <svg class="icone-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
+                      </div>
+                    </div>
+                  </a>
+                </article>
 
-            <article class="post projeto" data-stack="Flutter" data-tipo="Mobile" hidden>
-              <a class="post-link" href="projetos/estoque-delta.html">
-                <span class="post-num" aria-hidden="true">20</span>
-                <div class="post-corpo">
-                  <div class="post-meta"><span>Mobile · open source</span><span>Flutter</span></div>
-                  <h3>Estoque Delta</h3>
-                  <p>Aplicativo mobile de estoque desenvolvido em Flutter.</p>
-                  <div class="post-foot">
-                    <div class="tags"><span class="tag">Flutter</span><span class="tag">Dart</span></div>
-                    <span class="ler">Ver detalhes <svg class="icone-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
-                  </div>
-                </div>
-              </a>
-            </article>
+                <article class="post projeto" data-stack="Python" data-tipo="Desktop" hidden>
+                  <a class="post-link" href="projetos/cps-auto.html">
+                    <span class="post-num" aria-hidden="true">15</span>
+                    <div class="post-corpo">
+                      <div class="post-meta"><span>Desktop</span><span>Python</span></div>
+                      <h3>CPS Auto</h3>
+                      <p>Geração automatizada de contratos de prestação de serviços contábeis.</p>
+                      <div class="post-foot">
+                        <div class="tags"><span class="tag">Python</span><span class="tag">PySide6</span><span class="tag">docxtpl</span></div>
+                        <span class="ler">Ver detalhes <svg class="icone-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
+                      </div>
+                    </div>
+                  </a>
+                </article>
 
-            <article class="post projeto" data-stack="C#" data-tipo="Estudo" hidden>
-              <a class="post-link" href="projetos/game-ludo.html">
-                <span class="post-num" aria-hidden="true">21</span>
-                <div class="post-corpo">
-                  <div class="post-meta"><span>Estudo · open source</span><span>C#</span></div>
-                  <h3>Game Ludo</h3>
-                  <p>Recriação do jogo Ludo com regras completas e orientação a objetos.</p>
-                  <div class="post-foot">
-                    <div class="tags"><span class="tag">C#</span><span class="tag">POO</span></div>
-                    <span class="ler">Ver detalhes <svg class="icone-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
-                  </div>
-                </div>
-              </a>
-            </article>
+                <article class="post projeto" data-stack="Python" data-tipo="Automação" hidden>
+                  <a class="post-link" href="projetos/relatorio-sender.html">
+                    <span class="post-num" aria-hidden="true">16</span>
+                    <div class="post-corpo">
+                      <div class="post-meta"><span>Automação</span><span>Python</span></div>
+                      <h3>Relatório Sender</h3>
+                      <p>Gestão de projetos com envio automático de relatórios por e-mail.</p>
+                      <div class="post-foot">
+                        <div class="tags"><span class="tag">Python</span><span class="tag">JSON</span><span class="tag">SMTP</span></div>
+                        <span class="ler">Ver detalhes <svg class="icone-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
+                      </div>
+                    </div>
+                  </a>
+                </article>
 
-            <article class="post projeto" data-stack="C#" data-tipo="Estudo" hidden>
-              <a class="post-link" href="projetos/sistema-de-banco.html">
-                <span class="post-num" aria-hidden="true">22</span>
-                <div class="post-corpo">
-                  <div class="post-meta"><span>Estudo · open source</span><span>C#</span></div>
-                  <h3>Sistema de Banco</h3>
-                  <p>Projeto de sistema bancário em C#.</p>
-                  <div class="post-foot">
-                    <div class="tags"><span class="tag">C#</span></div>
-                    <span class="ler">Ver detalhes <svg class="icone-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
-                  </div>
-                </div>
-              </a>
-            </article>
+                <article class="post projeto" data-stack="Python" data-tipo="Desktop" hidden>
+                  <a class="post-link" href="projetos/assinatura-auto.html">
+                    <span class="post-num" aria-hidden="true">17</span>
+                    <div class="post-corpo">
+                      <div class="post-meta"><span>Desktop</span><span>Python</span></div>
+                      <h3>Assinatura Auto</h3>
+                      <p>Geração automática de assinaturas personalizadas em documentos Word.</p>
+                      <div class="post-foot">
+                        <div class="tags"><span class="tag">Python</span><span class="tag">PySide6</span><span class="tag">docxtpl</span></div>
+                        <span class="ler">Ver detalhes <svg class="icone-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
+                      </div>
+                    </div>
+                  </a>
+                </article>
 
-            <article class="post projeto" data-stack="C#" data-tipo="Estudo|Desktop" hidden>
-              <a class="post-link" href="projetos/calculadora-windows-forms.html">
-                <span class="post-num" aria-hidden="true">23</span>
-                <div class="post-corpo">
-                  <div class="post-meta"><span>Estudo · open source</span><span>C#</span></div>
-                  <h3>Calculadora Windows Forms</h3>
-                  <p>Calculadora completa e funcional em Windows Forms.</p>
-                  <div class="post-foot">
-                    <div class="tags"><span class="tag">C#</span><span class="tag">Windows Forms</span></div>
-                    <span class="ler">Ver detalhes <svg class="icone-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
-                  </div>
-                </div>
-              </a>
-            </article>
+                <article class="post projeto" data-stack="Flutter" data-tipo="Mobile" hidden>
+                  <a class="post-link" href="projetos/estoque-delta.html">
+                    <span class="post-num" aria-hidden="true">19</span>
+                    <div class="post-corpo">
+                      <div class="post-meta"><span>Mobile</span><span>Flutter</span></div>
+                      <h3>Estoque Delta</h3>
+                      <p>Aplicativo mobile de estoque desenvolvido em Flutter.</p>
+                      <div class="post-foot">
+                        <div class="tags"><span class="tag">Flutter</span><span class="tag">Dart</span></div>
+                        <span class="ler">Ver detalhes <svg class="icone-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
+                      </div>
+                    </div>
+                  </a>
+                </article>
 
-            <article class="post projeto" data-stack="JavaScript|C#" data-tipo="Web" hidden>
-              <a class="post-link" href="projetos/advinhador-numerico.html">
-                <span class="post-num" aria-hidden="true">24</span>
-                <div class="post-corpo">
-                  <div class="post-meta"><span>Web · open source</span><span>JavaScript + C#</span></div>
-                  <h3>Advinhador Numérico</h3>
-                  <p>Aplicação web que desafia o usuário a adivinhar um número aleatório.</p>
-                  <div class="post-foot">
-                    <div class="tags"><span class="tag">JavaScript</span><span class="tag">C#</span><span class="tag">.NET 8</span></div>
-                    <span class="ler">Ver detalhes <svg class="icone-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
-                  </div>
-                </div>
-              </a>
-            </article>
+                <article class="post projeto" data-stack="C#" data-tipo="Estudo" hidden>
+                  <a class="post-link" href="projetos/game-ludo.html">
+                    <span class="post-num" aria-hidden="true">20</span>
+                    <div class="post-corpo">
+                      <div class="post-meta"><span>Estudo</span><span>C#</span></div>
+                      <h3>Game Ludo</h3>
+                      <p>Recriação do jogo Ludo com regras completas e orientação a objetos.</p>
+                      <div class="post-foot">
+                        <div class="tags"><span class="tag">C#</span><span class="tag">POO</span></div>
+                        <span class="ler">Ver detalhes <svg class="icone-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
+                      </div>
+                    </div>
+                  </a>
+                </article>
 
-            <article class="post projeto" data-stack="C#" data-tipo="Estudo" hidden>
-              <a class="post-link" href="projetos/jogo-multi-thread.html">
-                <span class="post-num" aria-hidden="true">25</span>
-                <div class="post-corpo">
-                  <div class="post-meta"><span>Estudo · open source</span><span>C#</span></div>
-                  <h3>Jogo Multi-Thread</h3>
-                  <p>Jogo desenvolvido com programação multithread em C#.</p>
-                  <div class="post-foot">
-                    <div class="tags"><span class="tag">C#</span><span class="tag">Multithreading</span></div>
-                    <span class="ler">Ver detalhes <svg class="icone-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
-                  </div>
-                </div>
-              </a>
-            </article>
+                <article class="post projeto" data-stack="C#" data-tipo="Estudo|Desktop" hidden>
+                  <a class="post-link" href="projetos/calculadora-windows-forms.html">
+                    <span class="post-num" aria-hidden="true">21</span>
+                    <div class="post-corpo">
+                      <div class="post-meta"><span>Estudo</span><span>C#</span></div>
+                      <h3>Calculadora Windows Forms</h3>
+                      <p>Calculadora completa e funcional em Windows Forms.</p>
+                      <div class="post-foot">
+                        <div class="tags"><span class="tag">C#</span><span class="tag">Windows Forms</span></div>
+                        <span class="ler">Ver detalhes <svg class="icone-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
+                      </div>
+                    </div>
+                  </a>
+                </article>
 
-            <article class="post projeto" data-stack="HTML" data-tipo="Estudo|Web" hidden>
-              <a class="post-link" href="projetos/basic-html-website.html">
-                <span class="post-num" aria-hidden="true">26</span>
-                <div class="post-corpo">
-                  <div class="post-meta"><span>Estudo · open source</span><span>HTML</span></div>
-                  <h3>Basic HTML Website</h3>
-                  <p>Site estático introdutório em HTML.</p>
-                  <div class="post-foot">
-                    <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span></div>
-                    <span class="ler">Ver detalhes <svg class="icone-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
-                  </div>
-                </div>
-              </a>
-            </article>
-
+                <article class="post projeto" data-stack="C#" data-tipo="Estudo" hidden>
+                  <a class="post-link" href="projetos/jogo-multi-thread.html">
+                    <span class="post-num" aria-hidden="true">23</span>
+                    <div class="post-corpo">
+                      <div class="post-meta"><span>Estudo</span><span>C#</span></div>
+                      <h3>Jogo Multi-Thread</h3>
+                      <p>Jogo desenvolvido com programação multithread em C#.</p>
+                      <div class="post-foot">
+                        <div class="tags"><span class="tag">C#</span><span class="tag">Multithreading</span></div>
+                        <span class="ler">Ver detalhes <svg class="icone-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
+                      </div>
+                    </div>
+                  </a>
+                </article>
+            </div>
         </div>
 
         <div class="vazio-projetos" id="vazio-projetos" hidden>

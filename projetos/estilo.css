@@ -344,6 +344,27 @@ a {
   line-height: 1.45;
 }
 
+/* ============ captura do projeto ============ */
+.print-projeto {
+  padding: clamp(26px, 4vw, 44px) 0;
+  border-bottom: 1px solid var(--borda);
+}
+
+.moldura-print {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--borda);
+  border-radius: 18px;
+  background: var(--superficie);
+  box-shadow: var(--sombra-leve);
+}
+
+.moldura-print img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 /* ============ corpo ============ */
 .corpo {
   padding: clamp(38px, 6vw, 72px) 0;
@@ -610,6 +631,10 @@ footer a:hover {
 
   .corpo-grid {
     grid-template-columns: 1fr;
+  }
+
+  .moldura-print {
+    border-radius: 14px;
   }
 
   .lateral {
