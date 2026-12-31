@@ -1329,8 +1329,8 @@
     }
 
     .capa-arte img {
-      object-fit: cover;
-      object-position: center top;
+      object-fit: contain;
+      object-position: center;
     }
 
     .destaque-card:hover .capa-arte svg,
@@ -2937,7 +2937,7 @@
           <dl class="ficha-dados">
             <div>
               <dt>Projetos</dt>
-              <dd>23</dd>
+              <dd>22</dd>
             </div>
             <div>
               <dt>Tecnologias</dt>
@@ -3012,9 +3012,9 @@
         <div class="projetos-controles rev">
           <div class="filtros">
             <div class="filtro-opcoes" role="group" aria-label="Filtrar por tipo de projeto">
-              <button type="button" class="filtro ativo" data-tipo="todos" aria-pressed="true">Todos <span class="contagem">23</span></button>
+              <button type="button" class="filtro ativo" data-tipo="todos" aria-pressed="true">Todos <span class="contagem">22</span></button>
               <button type="button" class="filtro" data-tipo="Web" aria-pressed="false">Web <span class="contagem">5</span></button>
-              <button type="button" class="filtro" data-tipo="Desktop" aria-pressed="false">Desktop <span class="contagem">11</span></button>
+              <button type="button" class="filtro" data-tipo="Desktop" aria-pressed="false">Desktop <span class="contagem">10</span></button>
               <button type="button" class="filtro" data-tipo="Mobile" aria-pressed="false">Mobile <span class="contagem">1</span></button>
               <button type="button" class="filtro" data-tipo="Automação" aria-pressed="false">Automação <span class="contagem">2</span></button>
               <button type="button" class="filtro" data-tipo="Estudo" aria-pressed="false">Estudo <span class="contagem">4</span></button>
@@ -3024,8 +3024,8 @@
             <span class="select-wrap">
               <label class="sr-only" for="filtro-stack">Filtrar por tecnologia</label>
               <select id="filtro-stack">
-                <option value="todas" data-rotulo="Todas as tecnologias">Todas as tecnologias (23)</option>
-                <option value="Python" data-rotulo="Python">Python (14)</option>
+                <option value="todas" data-rotulo="Todas as tecnologias">Todas as tecnologias (22)</option>
+                <option value="Python" data-rotulo="Python">Python (13)</option>
                 <option value="C#" data-rotulo="C#">C# (4)</option>
                 <option value="JavaScript" data-rotulo="JavaScript">JavaScript (3)</option>
                 <option value="React" data-rotulo="React">React (2)</option>
@@ -3146,81 +3146,14 @@
                 <article class="destaque-card projeto" data-stack="Python" data-tipo="Desktop">
                   <a class="destaque-link" href="projetos/extrato-auto.html">
                     <div class="destaque-capa" aria-hidden="true">
-                      <div class="capa-janela">
-                        <div class="capa-arte">
-                          <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-                            <defs>
-                              <linearGradient id="ex-fundo" x1="0" y1="0" x2="1" y2="1">
-                                <stop offset="0" stop-color="#071521" />
-                                <stop offset="1" stop-color="#0E2734" />
-                              </linearGradient>
-                            </defs>
-                            <rect width="640" height="400" fill="url(#ex-fundo)" />
-                            <g opacity=".28" stroke="#1D4252" stroke-width="1">
-                              <path d="M0 80H640M0 160H640M0 240H640M0 320H640M80 0V400M160 0V400M240 0V400M320 0V400M400 0V400M480 0V400M560 0V400" />
-                            </g>
-                            <circle cx="90" cy="350" r="190" fill="#2DD4BF" opacity=".1" />
-
-                            <!-- janela do app -->
-                            <rect x="44" y="36" width="552" height="328" rx="16" fill="#0D1F2E" stroke="#22485A" />
-                            <path d="M44 74H596" stroke="#22485A" />
-                            <circle cx="64" cy="55" r="4.5" fill="#FF6B6B" />
-                            <circle cx="82" cy="55" r="4.5" fill="#F5C451" />
-                            <circle cx="100" cy="55" r="4.5" fill="#4ADE9B" />
-                            <text x="320" y="59" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#9ABBCB">Extrato Auto — conciliação bancária</text>
-
-                            <!-- abas de bancos -->
-                            <rect x="64" y="90" width="82" height="26" rx="8" fill="#2DD4BF" opacity=".16" stroke="#2DD4BF" stroke-opacity=".55" />
-                            <text x="105" y="107" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#8CEBDD">Itaú</text>
-                            <rect x="154" y="90" width="104" height="26" rx="8" fill="#10293B" stroke="#22485A" />
-                            <text x="206" y="107" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#9ABBCB">Bradesco</text>
-                            <rect x="266" y="90" width="132" height="26" rx="8" fill="#10293B" stroke="#22485A" />
-                            <text x="332" y="107" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#9ABBCB">Banco do Brasil</text>
-
-                            <!-- cabeçalho da tabela -->
-                            <text x="66" y="143" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#6F93A6" letter-spacing="1">DATA</text>
-                            <text x="136" y="143" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#6F93A6" letter-spacing="1">LANÇAMENTO</text>
-                            <text x="588" y="143" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#6F93A6" letter-spacing="1">VALOR</text>
-                            <path d="M64 152H576" stroke="#22485A" />
-
-                            <!-- linhas -->
-                            <text x="66" y="176" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#7E9FB2">03/02</text>
-                            <text x="136" y="176" font-family="IBM Plex Sans, Arial, sans-serif" font-size="12" fill="#E4F1F6">PIX recebido · cliente</text>
-                            <text x="588" y="176" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" fill="#4ADE9B">+ R$ 2.450,00</text>
-                            <path d="M64 190H576" stroke="#1A3A4B" />
-
-                            <text x="66" y="214" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#7E9FB2">03/02</text>
-                            <text x="136" y="214" font-family="IBM Plex Sans, Arial, sans-serif" font-size="12" fill="#E4F1F6">Tarifa bancária</text>
-                            <text x="588" y="214" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" fill="#FF9A9A">− R$ 189,90</text>
-                            <path d="M64 228H576" stroke="#1A3A4B" />
-
-                            <text x="66" y="252" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#7E9FB2">02/02</text>
-                            <text x="136" y="252" font-family="IBM Plex Sans, Arial, sans-serif" font-size="12" fill="#E4F1F6">Boleto · fornecedor</text>
-                            <text x="588" y="252" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" fill="#FF9A9A">− R$ 640,00</text>
-                            <path d="M64 266H576" stroke="#1A3A4B" />
-
-                            <!-- texto inferior -->
-                            <path d="M66 312l4 4 7-8" fill="none" stroke="#2DD4BF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                            <text x="84" y="316" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#8CEBDD">4 bancos padronizados</text>
-                            <text x="84" y="332" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#6F93A6">mesmo layout, menos trabalho manual</text>
-
-                            <!-- cartão flutuante -->
-                            <g class="capa-flutua">
-                              <rect x="392" y="286" width="192" height="70" rx="14" fill="#F2F8FB" />
-                              <rect x="410" y="304" width="30" height="34" rx="7" fill="#2F6BFF" />
-                              <text x="425" y="325" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" font-weight="500" fill="#fff">PDF</text>
-                              <path d="M449 321h14m-5-5 5 5-5 5" fill="none" stroke="#0D1F2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                              <rect x="472" y="304" width="30" height="34" rx="7" fill="#159A72" />
-                              <text x="487" y="325" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7" font-weight="500" fill="#fff">XLSX</text>
-                              <text x="512" y="317" font-family="IBM Plex Mono, monospace" font-size="8" fill="#0D1F2E">extrato</text>
-                              <text x="512" y="329" font-family="IBM Plex Mono, monospace" font-size="8" fill="#5B7A88">limpo</text>
-                            </g>
-                          </svg>
-                        </div>
+                    <div class="capa-janela">
+                      <div class="capa-arte">
+                        <img src="assets/prints/extrato-auto.webp" alt="" width="845" height="871" loading="lazy" decoding="async">
                       </div>
                     </div>
+                  </div>
 
-                    <div class="destaque-corpo">
+                  <div class="destaque-corpo">
                       <div class="destaque-meta">
                         <span><span class="num">02</span> / Pessoal</span>
                         <span>Python</span>
@@ -3326,6 +3259,239 @@
                   </a>
                 </article>
 
+                <article class="destaque-card projeto" data-stack="Python" data-tipo="Desktop" hidden>
+                  <a class="destaque-link" href="projetos/controle-de-estoque.html">
+                    <div class="destaque-capa" aria-hidden="true">
+                      <div class="capa-janela">
+                        <div class="capa-arte">
+                          <img src="assets/prints/controle-de-estoque.webp" alt="" width="875" height="635" loading="lazy" decoding="async">
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="destaque-corpo">
+                      <div class="destaque-meta">
+                        <span><span class="num">06</span> / Pessoal</span>
+                        <span>Python</span>
+                      </div>
+                      <h3>Controle de Estoque</h3>
+                      <p>Sistema desktop de controle de estoque com sincronização em nuvem e relatórios em Excel.</p>
+                      <div class="destaque-pe">
+                        <div class="tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">PySide6</span>
+                        <span class="tag">Firebase</span>
+                        </div>
+                        <span class="ler">Ver detalhes <svg class="icone-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
+                      </div>
+                    </div>
+                  </a>
+                </article>
+
+                <article class="destaque-card projeto" data-stack="Python" data-tipo="Desktop" hidden>
+                  <a class="destaque-link" href="projetos/conferencia-auto.html">
+                    <div class="destaque-capa" aria-hidden="true">
+                      <div class="capa-janela">
+                        <div class="capa-arte">
+                          <img src="assets/prints/conferencia-auto.webp" alt="" width="980" height="680" loading="lazy" decoding="async">
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="destaque-corpo">
+                      <div class="destaque-meta">
+                        <span><span class="num">09</span> / Desktop</span>
+                        <span>Python</span>
+                      </div>
+                      <h3>Conferência Auto</h3>
+                      <p>Conferência automática de obrigações acessórias fiscais com relatórios em Excel.</p>
+                      <div class="destaque-pe">
+                        <div class="tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">Tkinter</span>
+                        <span class="tag">Excel</span>
+                        </div>
+                        <span class="ler">Ver detalhes <svg class="icone-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
+                      </div>
+                    </div>
+                  </a>
+                </article>
+
+                <article class="destaque-card projeto" data-stack="Python" data-tipo="Desktop" hidden>
+                  <a class="destaque-link" href="projetos/pendencias-contabeis.html">
+                    <div class="destaque-capa" aria-hidden="true">
+                      <div class="capa-janela">
+                        <div class="capa-arte">
+                          <img src="assets/prints/pendencias-contabeis.webp" alt="" width="1233" height="785" loading="lazy" decoding="async">
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="destaque-corpo">
+                      <div class="destaque-meta">
+                        <span><span class="num">10</span> / Desktop</span>
+                        <span>Python</span>
+                      </div>
+                      <h3>Pendências Contábeis</h3>
+                      <p>Gestão e envio por e-mail de pendências contábeis de empresas.</p>
+                      <div class="destaque-pe">
+                        <div class="tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">PySide6</span>
+                        <span class="tag">MySQL</span>
+                        </div>
+                        <span class="ler">Ver detalhes <svg class="icone-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
+                      </div>
+                    </div>
+                  </a>
+                </article>
+
+                <article class="destaque-card projeto" data-stack="Python" data-tipo="Desktop" hidden>
+                  <a class="destaque-link" href="projetos/email-debt.html">
+                    <div class="destaque-capa" aria-hidden="true">
+                      <div class="capa-janela">
+                        <div class="capa-arte">
+                          <img src="assets/prints/email-debt.webp" alt="" width="1059" height="638" loading="lazy" decoding="async">
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="destaque-corpo">
+                      <div class="destaque-meta">
+                        <span><span class="num">11</span> / Desktop</span>
+                        <span>Python</span>
+                      </div>
+                      <h3>Email Debt</h3>
+                      <p>Cobrança de honorários em aberto com leitura de PDF e envio em massa.</p>
+                      <div class="destaque-pe">
+                        <div class="tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">PySide6</span>
+                        <span class="tag">Selenium</span>
+                        </div>
+                        <span class="ler">Ver detalhes <svg class="icone-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
+                      </div>
+                    </div>
+                  </a>
+                </article>
+
+                <article class="destaque-card projeto" data-stack="Python" data-tipo="Desktop" hidden>
+                  <a class="destaque-link" href="projetos/consultor-acessorias.html">
+                    <div class="destaque-capa" aria-hidden="true">
+                      <div class="capa-janela">
+                        <div class="capa-arte">
+                          <img src="assets/prints/consultor-acessorias.webp" alt="" width="943" height="681" loading="lazy" decoding="async">
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="destaque-corpo">
+                      <div class="destaque-meta">
+                        <span><span class="num">12</span> / Desktop</span>
+                        <span>Python</span>
+                      </div>
+                      <h3>Consultor Acessorias</h3>
+                      <p>Consulta e extração de obrigações de empresas com geração de relatórios.</p>
+                      <div class="destaque-pe">
+                        <div class="tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">PySide6</span>
+                        <span class="tag">Selenium</span>
+                        </div>
+                        <span class="ler">Ver detalhes <svg class="icone-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
+                      </div>
+                    </div>
+                  </a>
+                </article>
+
+                <article class="destaque-card projeto" data-stack="Python" data-tipo="Desktop" hidden>
+                  <a class="destaque-link" href="projetos/acompanha-process.html">
+                    <div class="destaque-capa" aria-hidden="true">
+                      <div class="capa-janela">
+                        <div class="capa-arte">
+                          <img src="assets/prints/acompanha-process.webp" alt="" width="849" height="574" loading="lazy" decoding="async">
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="destaque-corpo">
+                      <div class="destaque-meta">
+                        <span><span class="num">13</span> / Desktop</span>
+                        <span>Python</span>
+                      </div>
+                      <h3>Acompanha Process</h3>
+                      <p>Consulta de processos judiciais em tribunais brasileiros a partir de uma planilha Excel.</p>
+                      <div class="destaque-pe">
+                        <div class="tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">PySide6</span>
+                        <span class="tag">Selenium</span>
+                        </div>
+                        <span class="ler">Ver detalhes <svg class="icone-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
+                      </div>
+                    </div>
+                  </a>
+                </article>
+
+
+                <article class="destaque-card projeto" data-stack="Python" data-tipo="Desktop" hidden>
+                  <a class="destaque-link" href="projetos/cps-auto.html">
+                    <div class="destaque-capa" aria-hidden="true">
+                      <div class="capa-janela">
+                        <div class="capa-arte">
+                          <img src="assets/prints/cps-auto.webp" alt="" width="1611" height="866" loading="lazy" decoding="async">
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="destaque-corpo">
+                      <div class="destaque-meta">
+                        <span><span class="num">15</span> / Desktop</span>
+                        <span>Python</span>
+                      </div>
+                      <h3>CPS Auto</h3>
+                      <p>Geração automatizada de contratos de prestação de serviços contábeis.</p>
+                      <div class="destaque-pe">
+                        <div class="tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">PySide6</span>
+                        <span class="tag">docxtpl</span>
+                        </div>
+                        <span class="ler">Ver detalhes <svg class="icone-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
+                      </div>
+                    </div>
+                  </a>
+                </article>
+
+                <article class="destaque-card projeto" data-stack="Python" data-tipo="Desktop" hidden>
+                  <a class="destaque-link" href="projetos/assinatura-auto.html">
+                    <div class="destaque-capa" aria-hidden="true">
+                      <div class="capa-janela">
+                        <div class="capa-arte">
+                          <img src="assets/prints/assinatura-auto.webp" alt="" width="698" height="635" loading="lazy" decoding="async">
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="destaque-corpo">
+                      <div class="destaque-meta">
+                        <span><span class="num">17</span> / Desktop</span>
+                        <span>Python</span>
+                      </div>
+                      <h3>Assinatura Auto</h3>
+                      <p>Geração automática de assinaturas personalizadas em documentos Word.</p>
+                      <div class="destaque-pe">
+                        <div class="tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">PySide6</span>
+                        <span class="tag">docxtpl</span>
+                        </div>
+                        <span class="ler">Ver detalhes <svg class="icone-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
+                      </div>
+                    </div>
+                  </a>
+                </article>
+
                 <article class="destaque-card projeto" data-stack="React|JavaScript" data-tipo="Web" hidden>
                   <a class="destaque-link" href="projetos/estoque-delta-web.html">
                     <div class="destaque-capa" aria-hidden="true">
@@ -3385,21 +3551,6 @@
             </div>
 
             <div class="feed-lista">
-                <article class="post projeto" data-stack="Python" data-tipo="Desktop" hidden>
-                  <a class="post-link" href="projetos/controle-de-estoque.html">
-                    <span class="post-num" aria-hidden="true">06</span>
-                    <div class="post-corpo">
-                      <div class="post-meta"><span>Pessoal</span><span>Python</span></div>
-                      <h3>Controle de Estoque</h3>
-                      <p>Sistema desktop de controle de estoque com sincronização em nuvem e relatórios em Excel.</p>
-                      <div class="post-foot">
-                        <div class="tags"><span class="tag">Python</span><span class="tag">PySide6</span><span class="tag">Firebase</span></div>
-                        <span class="ler">Ver detalhes <svg class="icone-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
-                      </div>
-                    </div>
-                  </a>
-                </article>
-
                 <article class="post projeto" data-stack="Python" data-tipo="Automação" hidden>
                   <a class="post-link" href="projetos/tesouro-alert.html">
                     <span class="post-num" aria-hidden="true">07</span>
@@ -3430,111 +3581,6 @@
                   </a>
                 </article>
 
-                <article class="post projeto" data-stack="Python" data-tipo="Desktop" hidden>
-                  <a class="post-link" href="projetos/conferencia-auto.html">
-                    <span class="post-num" aria-hidden="true">09</span>
-                    <div class="post-corpo">
-                      <div class="post-meta"><span>Desktop</span><span>Python</span></div>
-                      <h3>Conferência Auto</h3>
-                      <p>Conferência automática de obrigações acessórias fiscais com relatórios em Excel.</p>
-                      <div class="post-foot">
-                        <div class="tags"><span class="tag">Python</span><span class="tag">Tkinter</span><span class="tag">Excel</span></div>
-                        <span class="ler">Ver detalhes <svg class="icone-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
-                      </div>
-                    </div>
-                  </a>
-                </article>
-
-                <article class="post projeto" data-stack="Python" data-tipo="Desktop" hidden>
-                  <a class="post-link" href="projetos/pendencias-contabeis.html">
-                    <span class="post-num" aria-hidden="true">10</span>
-                    <div class="post-corpo">
-                      <div class="post-meta"><span>Desktop</span><span>Python</span></div>
-                      <h3>Pendências Contábeis</h3>
-                      <p>Gestão e envio por e-mail de pendências contábeis de empresas.</p>
-                      <div class="post-foot">
-                        <div class="tags"><span class="tag">Python</span><span class="tag">PySide6</span><span class="tag">MySQL</span></div>
-                        <span class="ler">Ver detalhes <svg class="icone-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
-                      </div>
-                    </div>
-                  </a>
-                </article>
-
-                <article class="post projeto" data-stack="Python" data-tipo="Desktop" hidden>
-                  <a class="post-link" href="projetos/email-debt.html">
-                    <span class="post-num" aria-hidden="true">11</span>
-                    <div class="post-corpo">
-                      <div class="post-meta"><span>Desktop</span><span>Python</span></div>
-                      <h3>Email Debt</h3>
-                      <p>Cobrança de honorários em aberto com leitura de PDF e envio em massa.</p>
-                      <div class="post-foot">
-                        <div class="tags"><span class="tag">Python</span><span class="tag">PySide6</span><span class="tag">Selenium</span></div>
-                        <span class="ler">Ver detalhes <svg class="icone-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
-                      </div>
-                    </div>
-                  </a>
-                </article>
-
-                <article class="post projeto" data-stack="Python" data-tipo="Desktop" hidden>
-                  <a class="post-link" href="projetos/consultor-acessorias.html">
-                    <span class="post-num" aria-hidden="true">12</span>
-                    <div class="post-corpo">
-                      <div class="post-meta"><span>Desktop</span><span>Python</span></div>
-                      <h3>Consultor Acessorias</h3>
-                      <p>Consulta e extração de obrigações de empresas com geração de relatórios.</p>
-                      <div class="post-foot">
-                        <div class="tags"><span class="tag">Python</span><span class="tag">PySide6</span><span class="tag">Selenium</span></div>
-                        <span class="ler">Ver detalhes <svg class="icone-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
-                      </div>
-                    </div>
-                  </a>
-                </article>
-
-                <article class="post projeto" data-stack="Python" data-tipo="Desktop" hidden>
-                  <a class="post-link" href="projetos/acompanha-process.html">
-                    <span class="post-num" aria-hidden="true">13</span>
-                    <div class="post-corpo">
-                      <div class="post-meta"><span>Desktop</span><span>Python</span></div>
-                      <h3>Acompanha Process</h3>
-                      <p>Consulta de processos judiciais em tribunais brasileiros a partir de uma planilha Excel.</p>
-                      <div class="post-foot">
-                        <div class="tags"><span class="tag">Python</span><span class="tag">PySide6</span><span class="tag">Selenium</span></div>
-                        <span class="ler">Ver detalhes <svg class="icone-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
-                      </div>
-                    </div>
-                  </a>
-                </article>
-
-                <article class="post projeto" data-stack="Python" data-tipo="Desktop" hidden>
-                  <a class="post-link" href="projetos/downloader-dctf.html">
-                    <span class="post-num" aria-hidden="true">14</span>
-                    <div class="post-corpo">
-                      <div class="post-meta"><span>Desktop</span><span>Python</span></div>
-                      <h3>Downloader DCTF</h3>
-                      <p>Download em massa de arquivos DCTF WEB no portal ECAC.</p>
-                      <div class="post-foot">
-                        <div class="tags"><span class="tag">Python</span><span class="tag">PySide6</span><span class="tag">Selenium</span></div>
-                        <span class="ler">Ver detalhes <svg class="icone-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
-                      </div>
-                    </div>
-                  </a>
-                </article>
-
-                <article class="post projeto" data-stack="Python" data-tipo="Desktop" hidden>
-                  <a class="post-link" href="projetos/cps-auto.html">
-                    <span class="post-num" aria-hidden="true">15</span>
-                    <div class="post-corpo">
-                      <div class="post-meta"><span>Desktop</span><span>Python</span></div>
-                      <h3>CPS Auto</h3>
-                      <p>Geração automatizada de contratos de prestação de serviços contábeis.</p>
-                      <div class="post-foot">
-                        <div class="tags"><span class="tag">Python</span><span class="tag">PySide6</span><span class="tag">docxtpl</span></div>
-                        <span class="ler">Ver detalhes <svg class="icone-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
-                      </div>
-                    </div>
-                  </a>
-                </article>
-
                 <article class="post projeto" data-stack="Python" data-tipo="Automação" hidden>
                   <a class="post-link" href="projetos/relatorio-sender.html">
                     <span class="post-num" aria-hidden="true">16</span>
@@ -3544,21 +3590,6 @@
                       <p>Gestão de projetos com envio automático de relatórios por e-mail.</p>
                       <div class="post-foot">
                         <div class="tags"><span class="tag">Python</span><span class="tag">JSON</span><span class="tag">SMTP</span></div>
-                        <span class="ler">Ver detalhes <svg class="icone-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
-                      </div>
-                    </div>
-                  </a>
-                </article>
-
-                <article class="post projeto" data-stack="Python" data-tipo="Desktop" hidden>
-                  <a class="post-link" href="projetos/assinatura-auto.html">
-                    <span class="post-num" aria-hidden="true">17</span>
-                    <div class="post-corpo">
-                      <div class="post-meta"><span>Desktop</span><span>Python</span></div>
-                      <h3>Assinatura Auto</h3>
-                      <p>Geração automática de assinaturas personalizadas em documentos Word.</p>
-                      <div class="post-foot">
-                        <div class="tags"><span class="tag">Python</span><span class="tag">PySide6</span><span class="tag">docxtpl</span></div>
                         <span class="ler">Ver detalhes <svg class="icone-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
                       </div>
                     </div>
